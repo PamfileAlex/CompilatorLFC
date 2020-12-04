@@ -101,3 +101,6 @@ test/
 
 # Don't ignore python tests
 !runtime/Python3/test/
+
+# Source files
+*.ro
