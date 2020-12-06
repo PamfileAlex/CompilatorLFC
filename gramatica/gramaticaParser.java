@@ -16,8 +16,15 @@ public class gramaticaParser extends Parser {
 	protected static final PredictionContextCache _sharedContextCache =
 		new PredictionContextCache();
 	public static final int
-		PUNCT=1, INTREG=2, REAL=3, CARACTER=4, STRING=5, VID=6, VARIABILA=7, EGAL=8, 
-		VIRGULA=9, PUNCT_VIRGULA=10, COMENTARIU=11, SPATIU=12;
+		INTREG=1, REAL=2, CARACTER=3, STRING=4, VID=5, VARIABILA=6, PLUS=7, MINUS=8, 
+		INMULTIRE=9, IMPARTIRE=10, PLUS_ATR=11, INCREMENTARE=12, MINUS_ATR=13, 
+		DECREMENTARE=14, INMULTIRE_ATR=15, IMPARITRE_ATR=16, PROCENT=17, PUTERE=18, 
+		MIC=19, MARE=20, MIC_EGAL=21, MARE_EGAL=22, AMPERSAND=23, DIEZ=24, PARANTEZA_D=25, 
+		PARANTEZA_I=26, ACOLADA_D=27, ACOLADA_I=28, DOUA_PUNCTE=29, PUNCT=30, 
+		ATRIBUIRE=31, VIRGULA=32, PUNCT_VIRGULA=33, SI=34, SAU=35, NU=36, DIFERIT=37, 
+		EGAL=38, CITIRE=39, SCRIERE=40, DACA=41, ALTFEL=42, PENTRU=43, CAT_TIMP=44, 
+		EXECUTA=45, PANA_CAND=46, SELECTARE=47, CAZ=48, INTRERUPE=49, FUNCTIE=50, 
+		COMENTARIU=51, SPATIU=52;
 	public static final int
 		RULE_program = 0, RULE_linie = 1;
 	public static final String[] ruleNames = {
@@ -25,11 +32,22 @@ public class gramaticaParser extends Parser {
 	};
 
 	private static final String[] _LITERAL_NAMES = {
-		null, "'.'", null, null, null, null, "'vid'", null, "'='", "','", "';'"
+		null, null, null, null, null, "'vid'", null, "'+'", "'-'", "'*'", "'/'", 
+		"'+='", "'++'", "'-='", "'--'", "'*='", "'=/'", "'%'", "'^'", "'<'", "'>'", 
+		"'<='", "'>='", "'&'", "'#'", "'('", "')'", "'{'", "'}'", "':'", "'.'", 
+		"'='", "','", "';'", "'SI'", "'SAU'", "'NU'", "'DIFERIT'", "'EGAL'", "'CITESTE'", 
+		"'SCRIE'", "'DACA'", "'ALTFEL'", "'PENTRU'", "'CAT_TIMP'", "'EXECUTA'", 
+		"'PANA_CAND'", "'SELECTARE'", "'CAZ'", "'INTRERUPE'", "'FUNCTIE'"
 	};
 	private static final String[] _SYMBOLIC_NAMES = {
-		null, "PUNCT", "INTREG", "REAL", "CARACTER", "STRING", "VID", "VARIABILA", 
-		"EGAL", "VIRGULA", "PUNCT_VIRGULA", "COMENTARIU", "SPATIU"
+		null, "INTREG", "REAL", "CARACTER", "STRING", "VID", "VARIABILA", "PLUS", 
+		"MINUS", "INMULTIRE", "IMPARTIRE", "PLUS_ATR", "INCREMENTARE", "MINUS_ATR", 
+		"DECREMENTARE", "INMULTIRE_ATR", "IMPARITRE_ATR", "PROCENT", "PUTERE", 
+		"MIC", "MARE", "MIC_EGAL", "MARE_EGAL", "AMPERSAND", "DIEZ", "PARANTEZA_D", 
+		"PARANTEZA_I", "ACOLADA_D", "ACOLADA_I", "DOUA_PUNCTE", "PUNCT", "ATRIBUIRE", 
+		"VIRGULA", "PUNCT_VIRGULA", "SI", "SAU", "NU", "DIFERIT", "EGAL", "CITIRE", 
+		"SCRIERE", "DACA", "ALTFEL", "PENTRU", "CAT_TIMP", "EXECUTA", "PANA_CAND", 
+		"SELECTARE", "CAZ", "INTRERUPE", "FUNCTIE", "COMENTARIU", "SPATIU"
 	};
 	public static final Vocabulary VOCABULARY = new VocabularyImpl(_LITERAL_NAMES, _SYMBOLIC_NAMES);
 
@@ -140,7 +158,7 @@ public class gramaticaParser extends Parser {
 
 	public static class LinieContext extends ParserRuleContext {
 		public TerminalNode VARIABILA() { return getToken(gramaticaParser.VARIABILA, 0); }
-		public TerminalNode EGAL() { return getToken(gramaticaParser.EGAL, 0); }
+		public TerminalNode ATRIBUIRE() { return getToken(gramaticaParser.ATRIBUIRE, 0); }
 		public TerminalNode PUNCT_VIRGULA() { return getToken(gramaticaParser.PUNCT_VIRGULA, 0); }
 		public TerminalNode INTREG() { return getToken(gramaticaParser.INTREG, 0); }
 		public TerminalNode REAL() { return getToken(gramaticaParser.REAL, 0); }
@@ -170,7 +188,7 @@ public class gramaticaParser extends Parser {
 			setState(11);
 			match(VARIABILA);
 			setState(12);
-			match(EGAL);
+			match(ATRIBUIRE);
 			setState(13);
 			_la = _input.LA(1);
 			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << INTREG) | (1L << REAL) | (1L << CARACTER) | (1L << STRING))) != 0)) ) {
@@ -197,12 +215,12 @@ public class gramaticaParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3\16\23\4\2\t\2\4\3"+
+		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3\66\23\4\2\t\2\4\3"+
 		"\t\3\3\2\6\2\b\n\2\r\2\16\2\t\3\2\3\2\3\3\3\3\3\3\3\3\3\3\3\3\2\2\4\2"+
-		"\4\2\3\3\2\4\7\2\21\2\7\3\2\2\2\4\r\3\2\2\2\6\b\5\4\3\2\7\6\3\2\2\2\b"+
+		"\4\2\3\3\2\3\6\2\21\2\7\3\2\2\2\4\r\3\2\2\2\6\b\5\4\3\2\7\6\3\2\2\2\b"+
 		"\t\3\2\2\2\t\7\3\2\2\2\t\n\3\2\2\2\n\13\3\2\2\2\13\f\7\2\2\3\f\3\3\2\2"+
-		"\2\r\16\7\t\2\2\16\17\7\n\2\2\17\20\t\2\2\2\20\21\7\f\2\2\21\5\3\2\2\2"+
-		"\3\t";
+		"\2\r\16\7\b\2\2\16\17\7!\2\2\17\20\t\2\2\2\20\21\7#\2\2\21\5\3\2\2\2\3"+
+		"\t";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {
