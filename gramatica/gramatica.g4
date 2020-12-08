@@ -1,9 +1,5 @@
 grammar gramatica;
 
-program: linie+ EOF;
-
-linie: VARIABILA ATRIBUIRE (INTREG|REAL|CARACTER|STRING) PUNCT_VIRGULA;
-
 fragment LITERA_MICA : [a-z];
 fragment LITERA_MARE : [A-Z];
 fragment LITERA : LITERA_MICA | LITERA_MARE;
@@ -11,16 +7,85 @@ fragment CIFRA : [0-9];
 fragment CIFRA_NENULA : [1-9];
 fragment SEMN : ('+' | '-');
 
-INTREG : SEMN? CIFRA_NENULA CIFRA* | '0';
-REAL : INTREG PUNCT CIFRA* ('e' SEMN CIFRA_NENULA CIFRA*)?;
+INTREG
+ : SEMN? CIFRA_NENULA CIFRA* | '0'
+ ;
 
-CARACTER : '\'' ~('\'') '\'';
-STRING: '"' ~('"')+ '"';
+REAL
+ : INTREG PUNCT CIFRA ('e' SEMN CIFRA_NENULA CIFRA)?
+ ;
 
-VID: 'vid';
+parsare
+ : bloc EOF
+ ;
 
-VARIABILA: LITERA (LITERA | CIFRA)*;
+bloc
+ : linie*
+ ;
 
+linie
+ : atribuire
+ | daca_parametrii
+ | cat_timp_parametrii
+ | scrie
+ ;
+
+atribuire
+ : VARIABILA ATRIBUIRE expr PUNCT_VIRGULA
+ | VARIABILA INCREMENTARE PUNCT_VIRGULA
+ | VARIABILA DECREMENTARE PUNCT_VIRGULA
+;
+
+daca_parametrii
+ : DACA bloc_conditie (ALTFEL DACA bloc_conditie)* (ALTFEL bloc_declaratii)?
+ ;
+
+bloc_conditie
+ : expr bloc_declaratii
+ ;
+
+bloc_declaratii
+ : ACOLADA_D bloc ACOLADA_I
+ | linie
+ ;
+
+cat_timp_parametrii
+ : CAT_TIMP expr bloc_declaratii
+ ;
+
+scrie
+ : SCRIERE expr PUNCT_VIRGULA
+ ;
+
+expr
+ : MINUS expr
+ | NU expr
+ | expr op=(INMULTIRE | IMPARTIRE| PROCENT) expr
+ | expr op=(PLUS | MINUS) expr
+ | expr op=(MIC_EGAL |MARE_EGAL| MIC | MARE) expr
+ | expr op=(EGAL | DIFERIT) expr
+ | expr SI expr
+ | expr SAU expr
+ | atom
+ ;
+
+atom
+ : PARANTEZA_D expr PARANTEZA_I
+ | (INTREG | REAL)
+ | VARIABILA
+ | STRING
+ | VID
+ ;
+
+SAU : '||';
+SI : '&&';
+NU : 'NU';
+EGAL : '==';
+DIFERIT : '!=';
+MARE : '>';
+MIC : '<';
+MARE_EGAL : '>=';
+MIC_EGAL : '<=';
 PLUS : '+';
 MINUS : '-';
 INMULTIRE : '*';
@@ -30,13 +95,12 @@ INCREMENTARE : '++';
 MINUS_ATR : '-=';
 DECREMENTARE : '--';
 INMULTIRE_ATR : '*=';
-IMPARITRE_ATR : '=/';
+IMPARITRE_ATR : '/=';
 PROCENT : '%';
 PUTERE : '^';
-MIC : '<';
-MARE : '>';
-MIC_EGAL : '<=';
-MARE_EGAL : '>=';
+
+CITIRE : 'CITESTE';
+SCRIERE : 'SCRIE';
 AMPERSAND : '&';
 DIEZ : '#';
 PARANTEZA_D : '(';
@@ -48,15 +112,6 @@ PUNCT : '.';
 ATRIBUIRE: '=';
 VIRGULA : ',';
 PUNCT_VIRGULA : ';';
-
-SI : 'SI';
-SAU : 'SAU';
-NU : 'NU';
-DIFERIT : 'DIFERIT';
-EGAL : 'EGAL';
-
-CITIRE : 'CITESTE';
-SCRIERE : 'SCRIE';
 
 DACA : 'DACA';
 ALTFEL : 'ALTFEL';
@@ -73,3 +128,17 @@ FUNCTIE : 'FUNCTIE';
 COMENTARIU: '...' ~[\r\n]* -> skip;
 
 SPATIU: (' ' | '\t' | '\n') -> skip;
+VID: 'vid';
+VARIABILA
+ : LITERA (LITERA | CIFRA)*
+ ;
+
+STRING
+ : '"' (~["\r\n] | '""')* '"'
+ ;
+SPACE
+ : [ \t\r\n] -> skip
+ ;
+OTHER
+ : . 
+ ;
