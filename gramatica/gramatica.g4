@@ -1,11 +1,30 @@
 grammar gramatica;
 
+fragment TIP_INT : 'intreg';
+fragment TIP_REAL : 'real';
+fragment TIP_CARACTER : 'character';
+fragment TIP_SIR : 'sir';
+fragment TIP_VID : 'vid';
+
 fragment LITERA_MICA : [a-z];
 fragment LITERA_MARE : [A-Z];
 fragment LITERA : LITERA_MICA | LITERA_MARE;
 fragment CIFRA : [0-9];
 fragment CIFRA_NENULA : [1-9];
 fragment SEMN : ('+' | '-');
+
+declarareVariabila
+ : TIP_DATA VARIABILA ATRIBUIRE expr PUNCT_VIRGULA
+ | TIP_DATA VARIABILA PUNCT_VIRGULA
+;
+
+declarareFunctie
+ : FUNCTIE VARIABILA PARANTEZA_D (TIP_DATA (DIEZ|AMPERSAND) VARIABILA)? PARANTEZA_I DOUA_PUNCTE TIP_DATA bloc
+ ;
+ 
+ apelareFunctie
+ : VARIABILA PARANTEZA_D expr? PARANTEZA_I
+ ;
 
 INTREG
  : SEMN? CIFRA_NENULA CIFRA* | '0'
@@ -16,19 +35,28 @@ REAL
  ;
 
 parsare
- : bloc EOF
+ : linie* EOF
  ;
 
 bloc
- : linie*
+ : ACOLADA_D (return_line|linie)* ACOLADA_I
  ;
 
+return_line
+: RETURN expr? PUNCT_VIRGULA
+;
+
 linie
- : atribuire
+ : declarareVariabila
+ | bloc
+ | declarareFunctie
+ | apelareFunctie PUNCT_VIRGULA
+ | atribuire
  | daca_parametrii
  | cat_timp_parametrii
  | scrie
  ;
+
 
 atribuire
  : VARIABILA ATRIBUIRE expr PUNCT_VIRGULA
@@ -45,7 +73,7 @@ bloc_conditie
  ;
 
 bloc_declaratii
- : ACOLADA_D bloc ACOLADA_I
+ : bloc 
  | linie
  ;
 
@@ -73,10 +101,11 @@ atom
  : PARANTEZA_D expr PARANTEZA_I
  | (INTREG | REAL)
  | VARIABILA
+ | apelareFunctie
  | STRING
- | VID
  ;
 
+RETURN: 'returneaza';
 SAU : '||';
 SI : '&&';
 NU : 'NU';
@@ -128,9 +157,13 @@ FUNCTIE : 'FUNCTIE';
 COMENTARIU: '...' ~[\r\n]* -> skip;
 
 SPATIU: (' ' | '\t' | '\n') -> skip;
-VID: 'vid';
+
+TIP_DATA 
+: TIP_INT | TIP_REAL | TIP_CARACTER | TIP_SIR | TIP_VID
+;
+
 VARIABILA
- : LITERA (LITERA | CIFRA)*
+ : LITERA (LITERA | CIFRA)* 
  ;
 
 STRING

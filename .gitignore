@@ -104,3 +104,4 @@ test/
 
 # Source files
 *.ro
+*.class

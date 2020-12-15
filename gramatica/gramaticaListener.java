@@ -7,6 +7,36 @@ import org.antlr.v4.runtime.tree.ParseTreeListener;
  */
 public interface gramaticaListener extends ParseTreeListener {
 	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#declarareVariabila}.
+	 * @param ctx the parse tree
+	 */
+	void enterDeclarareVariabila(gramaticaParser.DeclarareVariabilaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#declarareVariabila}.
+	 * @param ctx the parse tree
+	 */
+	void exitDeclarareVariabila(gramaticaParser.DeclarareVariabilaContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#declarareFunctie}.
+	 * @param ctx the parse tree
+	 */
+	void enterDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#declarareFunctie}.
+	 * @param ctx the parse tree
+	 */
+	void exitDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#apelareFunctie}.
+	 * @param ctx the parse tree
+	 */
+	void enterApelareFunctie(gramaticaParser.ApelareFunctieContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#apelareFunctie}.
+	 * @param ctx the parse tree
+	 */
+	void exitApelareFunctie(gramaticaParser.ApelareFunctieContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link gramaticaParser#parsare}.
 	 * @param ctx the parse tree
 	 */
@@ -26,6 +56,16 @@ public interface gramaticaListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitBloc(gramaticaParser.BlocContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#return_line}.
+	 * @param ctx the parse tree
+	 */
+	void enterReturn_line(gramaticaParser.Return_lineContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#return_line}.
+	 * @param ctx the parse tree
+	 */
+	void exitReturn_line(gramaticaParser.Return_lineContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link gramaticaParser#linie}.
 	 * @param ctx the parse tree
