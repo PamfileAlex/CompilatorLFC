@@ -54,7 +54,10 @@ linie
  | atribuire
  | daca_parametrii
  | cat_timp_parametrii
+ | pentru_parametri
+ | selectare_parametri
  | scrie
+ | INTRERUPE
  ;
 
 
@@ -80,6 +83,51 @@ bloc_declaratii
 cat_timp_parametrii
  : CAT_TIMP expr bloc_declaratii
  ;
+
+pentru_parametri
+ : PENTRU PARANTEZA_D (pentru_initializari)* PUNCT_VIRGULA (pentru_conditii)* PUNCT_VIRGULA (pentru_incrementari)* PARANTEZA_I ACOLADA_D (linie)* ACOLADA_I
+ ; 
+
+ pentru_conditii
+ : (declarareVariabila | expr)
+ ;
+
+ pentru_initializari
+ : (TIP_DATA)? VARIABILA ATRIBUIRE (INTREG | REAL) (VIRGULA)?
+ ; 
+
+ pentru_incrementari
+ : incrementari_decrementari VIRGULA?
+ ;
+
+ incrementari_decrementari
+ : VARIABILA INCREMENTARE
+ | VARIABILA DECREMENTARE
+ | INCREMENTARE VARIABILA 
+ | DECREMENTARE VARIABILA 
+ | VARIABILA (PLUS_ATR | MINUS_ATR | INMULTIRE_ATR | IMPARTIRE_ATR | ATRIBUIRE) ((operatie_algebrica? PARANTEZA_D operatie_numere PARANTEZA_I)+ | INTREG | REAL)
+ ;
+
+ operatie_numere
+ : (INTREG|REAL) (operatie_algebrica (INTREG|REAL))+
+ ;
+ 
+ operatie_algebrica
+ : PLUS | MINUS | INMULTIRE | IMPARTIRE | PUTERE | PROCENT
+ ;
+
+selectare_parametri
+ : SELECTARE PARANTEZA_D (VARIABILA | INTREG) PARANTEZA_I ACOLADA_D bloc_caz_selectare* caz_implicit_selectare? ACOLADA_I
+ ;
+
+bloc_caz_selectare
+ : CAZ DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
+ ;
+
+caz_implicit_selectare
+ : IMPLICIT DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
+ ;
+ 
 
 scrie
  : SCRIERE expr PUNCT_VIRGULA
@@ -124,7 +172,7 @@ INCREMENTARE : '++';
 MINUS_ATR : '-=';
 DECREMENTARE : '--';
 INMULTIRE_ATR : '*=';
-IMPARITRE_ATR : '/=';
+IMPARTIRE_ATR : '/=';
 PROCENT : '%';
 PUTERE : '^';
 
@@ -150,6 +198,7 @@ EXECUTA : 'EXECUTA';
 PANA_CAND : 'PANA_CAND';
 SELECTARE : 'SELECTARE';
 CAZ : 'CAZ';
+IMPLICIT : 'IMPLICIT';
 INTRERUPE : 'INTRERUPE';
 
 FUNCTIE : 'FUNCTIE';
@@ -157,6 +206,7 @@ FUNCTIE : 'FUNCTIE';
 COMENTARIU: '...' ~[\r\n]* -> skip;
 
 SPATIU: (' ' | '\t' | '\n') -> skip;
+
 
 TIP_DATA 
 : TIP_INT | TIP_REAL | TIP_CARACTER | TIP_SIR | TIP_VID
