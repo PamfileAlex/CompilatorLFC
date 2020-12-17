@@ -5,17 +5,24 @@ fragment TIP_REAL : 'real';
 fragment TIP_CARACTER : 'character';
 fragment TIP_SIR : 'sir';
 fragment TIP_VID : 'vid';
+fragment TIP_BOOLEAN : 'bool';
+ADEVARAT: 'adevarat';
+FALS: 'fals';
 
 fragment LITERA_MICA : [a-z];
 fragment LITERA_MARE : [A-Z];
 fragment LITERA : LITERA_MICA | LITERA_MARE;
 fragment CIFRA : [0-9];
 fragment CIFRA_NENULA : [1-9];
-fragment SEMN : ('+' | '-');
+fragment SEMN : '-';
+
+folosireVariabila
+: VARIABILA
+;
 
 declarareVariabila
- : TIP_DATA VARIABILA ATRIBUIRE expr PUNCT_VIRGULA
- | TIP_DATA VARIABILA PUNCT_VIRGULA
+ : TIP_DATA VARIABILA ATRIBUIRE expr
+ | TIP_DATA VARIABILA
 ;
 
 declarareFunctie
@@ -47,26 +54,29 @@ return_line
 ;
 
 linie
- : declarareVariabila
+ : declarareVariabila PUNCT_VIRGULA
  | bloc
  | declarareFunctie
- | apelareFunctie PUNCT_VIRGULA
- | atribuire
+ | atribuire PUNCT_VIRGULA
+ | incrementari_decrementari PUNCT_VIRGULA
  | daca_parametrii
- | incrementari_decrementari
+ | executa_pana_cand_parametri
  | cat_timp_parametrii
  | pentru_parametri
+ | apelareFunctie PUNCT_VIRGULA
  | selectare_parametri
- | executa_pana_cand_parametri
  | scrie
- | INTRERUPE
- | PUNCT_VIRGULA
+ | INTRERUPE PUNCT_VIRGULA
  ;
 
 
 atribuire
- : VARIABILA ATRIBUIRE expr PUNCT_VIRGULA
-;
+ : folosireVariabila ATRIBUIRE expr
+ | folosireVariabila PLUS_ATR expr
+ | folosireVariabila MINUS_ATR expr
+ | folosireVariabila IMPARTIRE_ATR expr
+ | folosireVariabila INMULTIRE_ATR expr
+ ;
 
 daca_parametrii
  : DACA bloc_conditie (ALTFEL DACA bloc_conditie)* (ALTFEL bloc_declaratii)?
@@ -82,47 +92,33 @@ bloc_declaratii
  ;
 
 cat_timp_parametrii
- : CAT_TIMP expr bloc_declaratii
+ : CAT_TIMP expr bloc
  ;
 
 pentru_parametri
- : PENTRU PARANTEZA_D (pentru_initializari)* PUNCT_VIRGULA (pentru_conditii)* PUNCT_VIRGULA (pentru_incrementari)* PARANTEZA_I ACOLADA_D (linie)* ACOLADA_I
+ : PENTRU PARANTEZA_D (pentru_initializari)* PUNCT_VIRGULA (expr)* PUNCT_VIRGULA (pentru_operatii)* PARANTEZA_I bloc
  ; 
-
- pentru_conditii
- : (declarareVariabila | expr)
- ;
-
  pentru_initializari
- : (TIP_DATA)? VARIABILA ATRIBUIRE (INTREG | REAL) (VIRGULA)?
+ : (atribuire|declarareVariabila)(VIRGULA)?
  ; 
 
- pentru_incrementari
- : incrementari_decrementari VIRGULA?
+ pentru_operatii
+ : (incrementari_decrementari|atribuire) VIRGULA?
  ;
 
  incrementari_decrementari
- : VARIABILA INCREMENTARE
- | VARIABILA DECREMENTARE
- | INCREMENTARE VARIABILA 
- | DECREMENTARE VARIABILA 
- | VARIABILA (PLUS_ATR | MINUS_ATR | INMULTIRE_ATR | IMPARTIRE_ATR | ATRIBUIRE) ((operatie_algebrica? PARANTEZA_D operatie_numere PARANTEZA_I)+ | INTREG | REAL)
- ;
-
- operatie_numere
- : (INTREG|REAL) (operatie_algebrica (INTREG|REAL))*
- ;
- 
- operatie_algebrica
- : PLUS | MINUS | INMULTIRE | IMPARTIRE | PUTERE | PROCENT
+ : folosireVariabila INCREMENTARE
+ | folosireVariabila DECREMENTARE
+ | INCREMENTARE folosireVariabila
+ | DECREMENTARE folosireVariabila
  ;
 
 selectare_parametri
- : SELECTARE PARANTEZA_D (VARIABILA | INTREG) PARANTEZA_I ACOLADA_D bloc_caz_selectare* caz_implicit_selectare? ACOLADA_I
+ : SELECTARE PARANTEZA_D folosireVariabila PARANTEZA_I ACOLADA_D bloc_caz_selectare* caz_implicit_selectare? ACOLADA_I
  ;
 
 bloc_caz_selectare
- : CAZ INTREG DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
+ : CAZ expr DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
  ;
 
 caz_implicit_selectare
@@ -132,7 +128,6 @@ caz_implicit_selectare
 executa_pana_cand_parametri
  : EXECUTA bloc PANA_CAND expr PUNCT_VIRGULA
  ;
- 
 
 scrie
  : SCRIERE expr PUNCT_VIRGULA
@@ -143,8 +138,8 @@ expr
  | NU expr
  | expr op=(INMULTIRE | IMPARTIRE| PROCENT) expr
  | expr op=(PLUS | MINUS) expr
- | expr op=(MIC_EGAL |MARE_EGAL| MIC | MARE) expr
- | expr op=(EGAL | DIFERIT) expr
+ | atom op=(MIC_EGAL |MARE_EGAL| MIC | MARE) atom
+ | atom op=(EGAL | DIFERIT) atom
  | expr SI expr
  | expr SAU expr
  | atom
@@ -153,7 +148,9 @@ expr
 atom
  : PARANTEZA_D expr PARANTEZA_I
  | (INTREG | REAL)
- | VARIABILA
+ | folosireVariabila
+ | ADEVARAT
+ | FALS
  | apelareFunctie
  | STRING
  ;
@@ -214,7 +211,7 @@ SPATIU: (' ' | '\t' | '\n') -> skip;
 
 
 TIP_DATA 
-: TIP_INT | TIP_REAL | TIP_CARACTER | TIP_SIR | TIP_VID
+: TIP_INT | TIP_REAL | TIP_CARACTER | TIP_SIR | TIP_VID | TIP_BOOLEAN
 ;
 
 VARIABILA
@@ -230,3 +227,4 @@ SPACE
 OTHER
  : . 
  ;
+

@@ -7,6 +7,16 @@ import org.antlr.v4.runtime.tree.ParseTreeListener;
  */
 public interface gramaticaListener extends ParseTreeListener {
 	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#folosireVariabila}.
+	 * @param ctx the parse tree
+	 */
+	void enterFolosireVariabila(gramaticaParser.FolosireVariabilaContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#folosireVariabila}.
+	 * @param ctx the parse tree
+	 */
+	void exitFolosireVariabila(gramaticaParser.FolosireVariabilaContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link gramaticaParser#declarareVariabila}.
 	 * @param ctx the parse tree
 	 */
@@ -126,6 +136,86 @@ public interface gramaticaListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitCat_timp_parametrii(gramaticaParser.Cat_timp_parametriiContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#pentru_parametri}.
+	 * @param ctx the parse tree
+	 */
+	void enterPentru_parametri(gramaticaParser.Pentru_parametriContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#pentru_parametri}.
+	 * @param ctx the parse tree
+	 */
+	void exitPentru_parametri(gramaticaParser.Pentru_parametriContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#pentru_initializari}.
+	 * @param ctx the parse tree
+	 */
+	void enterPentru_initializari(gramaticaParser.Pentru_initializariContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#pentru_initializari}.
+	 * @param ctx the parse tree
+	 */
+	void exitPentru_initializari(gramaticaParser.Pentru_initializariContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#pentru_operatii}.
+	 * @param ctx the parse tree
+	 */
+	void enterPentru_operatii(gramaticaParser.Pentru_operatiiContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#pentru_operatii}.
+	 * @param ctx the parse tree
+	 */
+	void exitPentru_operatii(gramaticaParser.Pentru_operatiiContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#incrementari_decrementari}.
+	 * @param ctx the parse tree
+	 */
+	void enterIncrementari_decrementari(gramaticaParser.Incrementari_decrementariContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#incrementari_decrementari}.
+	 * @param ctx the parse tree
+	 */
+	void exitIncrementari_decrementari(gramaticaParser.Incrementari_decrementariContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#selectare_parametri}.
+	 * @param ctx the parse tree
+	 */
+	void enterSelectare_parametri(gramaticaParser.Selectare_parametriContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#selectare_parametri}.
+	 * @param ctx the parse tree
+	 */
+	void exitSelectare_parametri(gramaticaParser.Selectare_parametriContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#bloc_caz_selectare}.
+	 * @param ctx the parse tree
+	 */
+	void enterBloc_caz_selectare(gramaticaParser.Bloc_caz_selectareContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#bloc_caz_selectare}.
+	 * @param ctx the parse tree
+	 */
+	void exitBloc_caz_selectare(gramaticaParser.Bloc_caz_selectareContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#caz_implicit_selectare}.
+	 * @param ctx the parse tree
+	 */
+	void enterCaz_implicit_selectare(gramaticaParser.Caz_implicit_selectareContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#caz_implicit_selectare}.
+	 * @param ctx the parse tree
+	 */
+	void exitCaz_implicit_selectare(gramaticaParser.Caz_implicit_selectareContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link gramaticaParser#executa_pana_cand_parametri}.
+	 * @param ctx the parse tree
+	 */
+	void enterExecuta_pana_cand_parametri(gramaticaParser.Executa_pana_cand_parametriContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link gramaticaParser#executa_pana_cand_parametri}.
+	 * @param ctx the parse tree
+	 */
+	void exitExecuta_pana_cand_parametri(gramaticaParser.Executa_pana_cand_parametriContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link gramaticaParser#scrie}.
 	 * @param ctx the parse tree

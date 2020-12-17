@@ -1,5 +1,6 @@
 // Generated from gramatica.g4 by ANTLR 4.9
 
+import java.sql.SQLSyntaxErrorException;
 import java.util.HashMap;
 
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -15,23 +16,32 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 public class AnalizaSemantica implements gramaticaListener {
 	static HashMap<String, String> variabile = new HashMap<String, String>();
 	static HashMap<String, FuncParams<String,Boolean>> functii = new HashMap<String, FuncParams<String,Boolean>>();
+	public String getTipAtom(gramaticaParser.AtomContext ctx) {
+		if(ctx.INTREG() != null) {
+			return "intreg";
+		} else if(ctx.REAL() != null) {
+			return  "real";
+		} else if (ctx.STRING() != null) {
+			return "sir";
+		}else if(ctx.ADEVARAT()!=null || ctx.FALS()!=null ) {
+			return "bool";
+		} else if(ctx.folosireVariabila() != null) {
+			if(variabile.get(ctx.folosireVariabila().VARIABILA().toString())!=null) {
+				return variabile.get(ctx.folosireVariabila().VARIABILA().toString());
+			}
+		} else if(ctx.apelareFunctie()!=null) {
+			return functii.get(ctx.apelareFunctie().VARIABILA().toString()).first;
+		}
+		return "invalid";
+	}
+	
 	public String getTipRecursiv(gramaticaParser.ExprContext ctx) {
 		
-		if(ctx.atom() != null) {
-			if(ctx.atom().expr() != null) {
-				return getTipRecursiv(ctx.atom().expr());
+		if(ctx.atom().size()==1) {
+			if(ctx.atom(0).expr() != null) {
+				return getTipRecursiv(ctx.atom(0).expr());
 			}
-			if(ctx.atom().INTREG() != null) {
-				return "intreg";
-			} else if(ctx.atom().REAL() != null) {
-				return  "real";
-			} else if (ctx.atom().STRING() != null) {
-				return "sir";
-			} else if(ctx.atom().VARIABILA() != null) {
-				return variabile.get(ctx.atom().VARIABILA().toString());
-			} else if(ctx.atom().apelareFunctie()!=null) {
-				return functii.get(ctx.atom().apelareFunctie().VARIABILA().toString()).first;
-			}
+			return getTipAtom(ctx.atom(0));
 		}
 		if(ctx.expr().size() == 2) {
 			String tip1 = getTipRecursiv(ctx.expr(0));
@@ -61,7 +71,7 @@ public class AnalizaSemantica implements gramaticaListener {
 		if(ctx.expr() != null) {
 			gramaticaParser.ExprContext expr = ctx.expr();
 			String tip = getTipRecursiv(expr);
-			String variableType = ctx.getChild(0).toString();
+			String variableType = ctx.TIP_DATA().toString();
 			if(checkMatchingType(tip, variableType)) {
 				variabile.put(ctx.getChild(1).toString(), variableType);
 			} else {
@@ -187,19 +197,12 @@ public class AnalizaSemantica implements gramaticaListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void enterAtribuire(gramaticaParser.AtribuireContext ctx) {
-		String currentVariable = variabile.get(ctx.VARIABILA().toString());
-		if(currentVariable == null) {
-			System.err.println("Variabila " + ctx.VARIABILA().toString() + " nu a fost declarata.");
-		} else {
+		String currentVariable = variabile.get(ctx.folosireVariabila().VARIABILA().toString());
+		if(currentVariable != null) {
 			if(ctx.expr() != null) {
 				String tip = getTipRecursiv(ctx.expr());
 				if(!checkMatchingType(currentVariable, tip)) {
-					System.err.println("Tipul variabilei " + currentVariable + " este diferit fata de expresie." );
-				}
-			}
-			if(ctx.INCREMENTARE() != null || ctx.DECREMENTARE() != null) {
-				if(currentVariable.equals("sir")) {
-					System.err.println("Nu se poate decrementa/incrementa tipul de date sir.");
+					System.err.println("Tipul variabilei " + ctx.folosireVariabila().VARIABILA().toString() + " este diferit fata de expresie." );
 				}
 			}
 		}
@@ -229,12 +232,12 @@ public class AnalizaSemantica implements gramaticaListener {
 	 */
 	@Override public void enterBloc_conditie(gramaticaParser.Bloc_conditieContext ctx) { 
 		gramaticaParser.ExprContext expr=ctx.expr();
-		if(expr.atom()!=null) {
-			if(expr.atom().STRING() != null) {
+		if(expr.atom().size()==1) {
+			if(expr.atom(0).STRING() != null) {
 				System.err.println("Tip incorect in blocul de conditie");
 			}
-			if(expr.atom().VARIABILA()!=null) {
-				if(variabile.get(expr.atom().VARIABILA().toString()).equals("sir")) {
+			if(expr.atom(0).folosireVariabila()!=null) {
+				if(variabile.get(expr.atom(0).folosireVariabila().VARIABILA().toString()).equals("sir")) {
 					System.err.println("Tip incorect in blocul de conditie");
 				}
 			}
@@ -295,6 +298,35 @@ public class AnalizaSemantica implements gramaticaListener {
 				String tip2 = getTipRecursiv(ctx.expr(1));
 				if(!checkMatchingType(tip1,tip2)) {
 					System.err.println("Expresia nu are acelasi tip pe ambele parti");
+				}
+			}
+			if(ctx.atom().size()==2) {
+				String tip1 = getTipAtom(ctx.atom(0));
+				String tip2 = getTipAtom(ctx.atom(1));
+				if(!checkMatchingType(tip1,tip2)) {
+					System.err.println("Expresia nu are acelasi tip pe ambele parti");
+				}
+			}
+		}
+		else {
+			if(ctx.expr(0).atom().size()==1) {
+				if(ctx.expr(0).atom(0).STRING() != null) {
+					System.err.println("Tipul folosit nu este bool");
+				}
+				if(ctx.expr(0).atom(0).folosireVariabila()!=null) {
+					if(variabile.get(ctx.expr(0).atom(0).folosireVariabila().VARIABILA().toString()).equals("sir")) {
+						System.err.println("Tipul folosit nu este bool");
+					}
+				}
+			}
+			if(ctx.expr(1).atom().size()==1) {
+				if(ctx.expr(1).atom(0).STRING() != null) {
+					System.err.println("Tipul folosit nu este bool");
+				}
+				if(ctx.expr(1).atom(0).folosireVariabila()!=null) {
+					if(variabile.get(ctx.expr(1).atom(0).folosireVariabila().VARIABILA().toString()).equals("sir")) {
+						System.err.println("Tipul folosit nu este bool");
+					}
 				}
 			}
 		}
@@ -361,6 +393,128 @@ public class AnalizaSemantica implements gramaticaListener {
 
 	@Override
 	public void exitReturn_line(gramaticaParser.Return_lineContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void enterPentru_parametri(gramaticaParser.Pentru_parametriContext ctx) {
+		
+		
+	}
+
+	@Override
+	public void exitPentru_parametri(gramaticaParser.Pentru_parametriContext ctx) {
+		for(gramaticaParser.Pentru_initializariContext init:ctx.pentru_initializari()) {
+			if(init.declarareVariabila()!=null) {
+				variabile.remove(init.declarareVariabila().VARIABILA().toString());
+			}
+		}
+		
+	}
+
+	@Override
+	public void enterPentru_initializari(gramaticaParser.Pentru_initializariContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void exitPentru_initializari(gramaticaParser.Pentru_initializariContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void enterIncrementari_decrementari(gramaticaParser.Incrementari_decrementariContext ctx) {
+		// TODO Auto-generated method stub
+		if(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).equals("sir")) {
+			System.err.println("Operatia nu poate fi realizata pe un sir");
+		}
+	}
+
+	@Override
+	public void exitIncrementari_decrementari(gramaticaParser.Incrementari_decrementariContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void enterSelectare_parametri(gramaticaParser.Selectare_parametriContext ctx) {
+		if(variabile.get(ctx.folosireVariabila().VARIABILA().toString())!=null) {
+			for(gramaticaParser.Bloc_caz_selectareContext blocCaz:ctx.bloc_caz_selectare()) {
+				String tip1 = variabile.get(ctx.folosireVariabila().VARIABILA().toString());
+				String tip2 = getTipRecursiv(blocCaz.expr());
+				if(!checkMatchingType(tip1,tip2)) {
+					System.err.println("Tipul cazului nu coincide cu tipul variabilei din selectare");
+				}
+			}
+		}
+		
+	}
+
+	@Override
+	public void exitSelectare_parametri(gramaticaParser.Selectare_parametriContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void enterBloc_caz_selectare(gramaticaParser.Bloc_caz_selectareContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void exitBloc_caz_selectare(gramaticaParser.Bloc_caz_selectareContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void enterCaz_implicit_selectare(gramaticaParser.Caz_implicit_selectareContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void exitCaz_implicit_selectare(gramaticaParser.Caz_implicit_selectareContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void enterPentru_operatii(gramaticaParser.Pentru_operatiiContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void exitPentru_operatii(gramaticaParser.Pentru_operatiiContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void enterExecuta_pana_cand_parametri(gramaticaParser.Executa_pana_cand_parametriContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void exitExecuta_pana_cand_parametri(gramaticaParser.Executa_pana_cand_parametriContext ctx) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void enterFolosireVariabila(gramaticaParser.FolosireVariabilaContext ctx) {
+		if(variabile.get(ctx.VARIABILA().toString())==null) {
+			System.err.println("Variabila "+ ctx.VARIABILA().toString() +" nu a fost declarata");
+		}	
+	}
+
+	@Override
+	public void exitFolosireVariabila(gramaticaParser.FolosireVariabilaContext ctx) {
 		// TODO Auto-generated method stub
 		
 	}
