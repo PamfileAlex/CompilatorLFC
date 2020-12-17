@@ -53,18 +53,19 @@ linie
  | apelareFunctie PUNCT_VIRGULA
  | atribuire
  | daca_parametrii
+ | incrementari_decrementari
  | cat_timp_parametrii
  | pentru_parametri
  | selectare_parametri
+ | executa_pana_cand_parametri
  | scrie
  | INTRERUPE
+ | PUNCT_VIRGULA
  ;
 
 
 atribuire
  : VARIABILA ATRIBUIRE expr PUNCT_VIRGULA
- | VARIABILA INCREMENTARE PUNCT_VIRGULA
- | VARIABILA DECREMENTARE PUNCT_VIRGULA
 ;
 
 daca_parametrii
@@ -109,7 +110,7 @@ pentru_parametri
  ;
 
  operatie_numere
- : (INTREG|REAL) (operatie_algebrica (INTREG|REAL))+
+ : (INTREG|REAL) (operatie_algebrica (INTREG|REAL))*
  ;
  
  operatie_algebrica
@@ -121,11 +122,15 @@ selectare_parametri
  ;
 
 bloc_caz_selectare
- : CAZ DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
+ : CAZ INTREG DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
  ;
 
 caz_implicit_selectare
  : IMPLICIT DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
+ ;
+ 
+executa_pana_cand_parametri
+ : EXECUTA bloc PANA_CAND expr PUNCT_VIRGULA
  ;
  
 
