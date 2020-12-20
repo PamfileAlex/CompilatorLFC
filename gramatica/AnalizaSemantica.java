@@ -95,6 +95,7 @@ public class AnalizaSemantica implements gramaticaListener {
 	@Override public void enterDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx) {
 		if(ctx.VARIABILA().size()==2) {
 			functii.put(ctx.VARIABILA(0).toString(),new FuncParams(ctx.TIP_DATA(1).toString(),ctx.TIP_DATA(0).toString(),false));
+			variabile.put(ctx.VARIABILA(1).toString(),ctx.TIP_DATA(0).toString());
 		}
 		else {
 			functii.put(ctx.VARIABILA(0).toString(),new FuncParams(ctx.TIP_DATA(0).toString(),"vid",false));
@@ -108,6 +109,9 @@ public class AnalizaSemantica implements gramaticaListener {
 	@Override public void exitDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx) {
 		if(!functii.get(ctx.VARIABILA(0).toString()).first.equals("vid") && functii.get(ctx.VARIABILA(0).toString()).third==false){
 			System.err.println("Trebuia sa returnezi o valoare");
+		}
+		if(ctx.VARIABILA().size()==2) {
+			variabile.remove(ctx.VARIABILA(1).toString());
 		}
 	}
 	/**
@@ -131,6 +135,11 @@ public class AnalizaSemantica implements gramaticaListener {
 				}
 				else {
 					System.err.println("Functia necesita un parametru");
+				}
+			}
+			else {
+				if(ctx.expr()!=null) {
+					System.err.println("Functia nu are parametrii");
 				}
 			}
 		}
