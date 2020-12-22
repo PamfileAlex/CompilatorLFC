@@ -24,13 +24,6 @@ public class Main {
 		    ParseTreeWalker walker = new ParseTreeWalker();
 		    walker.walk(new AnalizaSemantica(),tree);
 		    
-		    for (Map.Entry me : AnalizaSemantica.variabile.entrySet()) {
-		          System.out.println("Key: "+me.getKey() + " & Value: " + me.getValue());
-		        }
-		    for (Map.Entry me : AnalizaSemantica.functii.entrySet()) {
-		          System.out.println("Key: "+me.getKey() + " & Tip Func: " + ((FuncParams)me.getValue()).first +" & Tip Param: " + ((FuncParams)me.getValue()).second + " & Are return: "+ ((FuncParams)me.getValue()).third);
-		        }
-
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

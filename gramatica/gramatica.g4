@@ -1,20 +1,5 @@
 grammar gramatica;
 
-fragment TIP_INT : 'intreg';
-fragment TIP_REAL : 'real';
-fragment TIP_CARACTER : 'character';
-fragment TIP_SIR : 'sir';
-fragment TIP_VID : 'vid';
-fragment TIP_BOOLEAN : 'bool';
-ADEVARAT: 'adevarat';
-FALS: 'fals';
-
-fragment LITERA_MICA : [a-z];
-fragment LITERA_MARE : [A-Z];
-fragment LITERA : LITERA_MICA | LITERA_MARE;
-fragment CIFRA : [0-9];
-fragment CIFRA_NENULA : [1-9];
-fragment SEMN : '-';
 
 folosireVariabila
 : VARIABILA
@@ -46,7 +31,7 @@ parsare
  ;
 
 bloc
- : ACOLADA_D (return_line|linie)* ACOLADA_I
+ : ACOLADA_D (linie)* ACOLADA_I
  ;
 
 return_line
@@ -66,6 +51,7 @@ linie
  | apelareFunctie PUNCT_VIRGULA
  | selectare_parametri
  | scrie
+ | return_line
  | INTRERUPE PUNCT_VIRGULA
  ;
 
@@ -153,7 +139,21 @@ atom
  | FALS
  | apelareFunctie
  | STRING
+ | CARACTER
  ;
+
+fragment TIP_INT : 'intreg';
+fragment TIP_REAL : 'real';
+fragment TIP_CARACTER : 'character';
+fragment TIP_SIR : 'sir';
+fragment TIP_VID : 'vid';
+fragment TIP_BOOLEAN : 'bool';
+fragment LITERA_MICA : [a-z];
+fragment LITERA_MARE : [A-Z];
+fragment LITERA : LITERA_MICA | LITERA_MARE;
+fragment CIFRA : [0-9];
+fragment CIFRA_NENULA : [1-9];
+fragment SEMN : ('+'|'-');
 
 RETURN: 'returneaza';
 SAU : '||';
@@ -165,8 +165,6 @@ MARE : '>';
 MIC : '<';
 MARE_EGAL : '>=';
 MIC_EGAL : '<=';
-PLUS : '+';
-MINUS : '-';
 INMULTIRE : '*';
 IMPARTIRE : '/';
 PLUS_ATR : '+=';
@@ -177,6 +175,11 @@ INMULTIRE_ATR : '*=';
 IMPARTIRE_ATR : '/=';
 PROCENT : '%';
 PUTERE : '^';
+PLUS : '+';
+MINUS : '-';
+ADEVARAT: 'adevarat';
+FALS: 'fals';
+
 
 CITIRE : 'CITESTE';
 SCRIERE : 'SCRIE';
@@ -221,6 +224,9 @@ VARIABILA
 STRING
  : '"' (~["\r\n] | '""')* '"'
  ;
+
+CARACTER : '\'' ~('\'') '\'';
+
 SPACE
  : [ \t\r\n] -> skip
  ;
