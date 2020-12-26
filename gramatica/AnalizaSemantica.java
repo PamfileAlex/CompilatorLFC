@@ -27,8 +27,6 @@ public class AnalizaSemantica implements gramaticaListener {
 			return "intreg";
 		} else if (ctx.REAL() != null) {
 			return "real";
-		} else if (ctx.STRING() != null) {
-			return "sir";
 		} else if (ctx.CARACTER() != null) {
 			return "character";
 		} else if (ctx.ADEVARAT() != null || ctx.FALS() != null) {
@@ -38,7 +36,7 @@ public class AnalizaSemantica implements gramaticaListener {
 				return variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getTip();
 			}
 		} else if (ctx.apelareFunctie() != null) {
-			return functii.get(ctx.apelareFunctie().VARIABILA().toString()).first;
+			return functii.get(ctx.apelareFunctie().VARIABILA().toString()).funcType;
 		}
 		return "invalid";
 	}
@@ -56,6 +54,25 @@ public class AnalizaSemantica implements gramaticaListener {
 		try {
 			fileWriter.write(String.format("%s %s, %s, %s\n", comanda, getMipsVariable(firstParameter), secondParameter,
 					thirdParameter));
+		} catch (IOException e) {
+
+			e.printStackTrace();
+		}
+	}
+
+	public void printMipsCommand(String comanda, String firstParameter, String secondParameter, String thirdParameter) {
+		try {
+			fileWriter
+					.write(String.format("%s %s, %s, %s\n", comanda, firstParameter, secondParameter, thirdParameter));
+		} catch (IOException e) {
+
+			e.printStackTrace();
+		}
+	}
+
+	public void printMipsCommand(String comanda, String firstParameter, String secondParameter) {
+		try {
+			fileWriter.write(String.format("%s %s, %s\n", comanda, firstParameter, secondParameter));
 		} catch (IOException e) {
 
 			e.printStackTrace();
@@ -96,7 +113,15 @@ public class AnalizaSemantica implements gramaticaListener {
 
 	public void printMipsAtribuire(int index, gramaticaParser.ExprContext ctx) {
 		try {
-			fileWriter.write(String.format("addi %s, $0, %d\n", getMipsVariable(index), getValoareRecursiv(ctx)));
+			if (ctx.atom() != null) {
+				if (ctx.atom(0).INTREG() != null || ctx.atom(0).CARACTER() != null) {
+					fileWriter
+							.write(String.format("addi %s, $0, %d\n", getMipsVariable(index), getValoareRecursiv(ctx)));
+				}
+				if (ctx.atom(0).apelareFunctie() != null) {
+					printMipsCommand("move", "$s1", "$v0");
+				}
+			}
 		} catch (IOException e) {
 
 			e.printStackTrace();
@@ -112,7 +137,12 @@ public class AnalizaSemantica implements gramaticaListener {
 			if (ctx.atom(0).expr() != null) {
 				return getValoareRecursiv(ctx.atom(0).expr());
 			}
-			return Integer.valueOf((ctx.atom(0).INTREG().toString()));
+			if (ctx.atom(0).INTREG() != null) {
+				return Integer.valueOf((ctx.atom(0).INTREG().toString()));
+			}
+			if (ctx.atom(0).CARACTER() != null) {
+				return Integer.valueOf((ctx.atom(0).CARACTER().toString().charAt(1)));
+			}
 		}
 		if (ctx.expr().size() == 2) {
 			int valoare1 = getValoareRecursiv(ctx.expr(0));
@@ -177,7 +207,12 @@ public class AnalizaSemantica implements gramaticaListener {
 			String tip = getTipRecursiv(expr);
 			if (checkMatchingType(tip, variableType)) {
 				printMipsAtribuire(counter, ctx.expr());
-				variabile.put(ctx.VARIABILA().toString(), new Variabila(variableType, counter++));
+				if (variabile.get(ctx.VARIABILA().toString()) == null) {
+					variabile.put(ctx.VARIABILA().toString(), new Variabila(variableType, counter++));
+				} else {
+					System.err.println("Variabila deja declarata");
+					error = true;
+				}
 			} else {
 				System.err.println("Tip invalid.");
 				error = true;
@@ -207,12 +242,21 @@ public class AnalizaSemantica implements gramaticaListener {
 	 */
 	@Override
 	public void enterDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx) {
+		boolean isRef=false;
+		if(ctx.AMPERSAND()!=null) {
+			isRef=true;
+		}
 		if (ctx.VARIABILA().size() == 2) {
 			functii.put(ctx.VARIABILA(0).toString(),
-					new FuncParams(ctx.TIP_DATA(1).toString(), ctx.TIP_DATA(0).toString(), false));
-			variabile.put(ctx.VARIABILA().toString(), new Variabila(ctx.TIP_DATA(0).toString(), counter++));
+					new FuncParams(ctx.TIP_DATA(1).toString(), ctx.TIP_DATA(0).toString(), false,isRef));
+			variabile.put(ctx.VARIABILA(1).toString(), new Variabila(ctx.TIP_DATA(0).toString(), counter++));
 		} else {
-			functii.put(ctx.VARIABILA(0).toString(), new FuncParams(ctx.TIP_DATA(0).toString(), "vid", false));
+			functii.put(ctx.VARIABILA(0).toString(), new FuncParams(ctx.TIP_DATA(0).toString(), "vid", false,isRef));
+		}
+		try {
+			fileWriter.write(String.format("\n%s:\n", ctx.VARIABILA(0).toString()));
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
 	}
 
@@ -225,13 +269,23 @@ public class AnalizaSemantica implements gramaticaListener {
 	 */
 	@Override
 	public void exitDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx) {
-		if (!functii.get(ctx.VARIABILA(0).toString()).first.equals("vid")
-				&& functii.get(ctx.VARIABILA(0).toString()).third == false) {
+		if (!functii.get(ctx.VARIABILA(0).toString()).funcType.equals("vid")
+				&& functii.get(ctx.VARIABILA(0).toString()).isReturning == false) {
 			System.err.println("Trebuia sa returnezi o valoare");
 			error = true;
 		}
 		if (ctx.VARIABILA().size() == 2) {
 			variabile.remove(ctx.VARIABILA(1).toString());
+		}
+		if (!error) {
+			try {
+				if (ctx.VARIABILA(0).toString().equals("main")) {
+					fileWriter.write("j exit\n");
+				}
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 		}
 	}
 
@@ -248,7 +302,7 @@ public class AnalizaSemantica implements gramaticaListener {
 			System.err.println("Functia nu a fost declarata");
 			error = true;
 		} else {
-			String tipParam = functii.get(ctx.VARIABILA().toString()).second;
+			String tipParam = functii.get(ctx.VARIABILA().toString()).paramType;
 			if (!tipParam.equals("vid")) {
 				if (ctx.expr() != null) {
 					String tipDat = getTipRecursiv(ctx.expr());
@@ -265,6 +319,18 @@ public class AnalizaSemantica implements gramaticaListener {
 					System.err.println("Functia nu are parametrii");
 					error = true;
 				}
+			}
+		}
+		if (!error) {
+			try {
+				printMipsCommand("move", "$a0", "$s0");
+				fileWriter.write("jal " + ctx.VARIABILA().toString() + "\n");
+				if(functii.get(ctx.VARIABILA().toString()).paramByReference) {
+					printMipsCommand("move", "$s0", "$a0");
+				}
+			} catch (IOException e) {
+
+				e.printStackTrace();
 			}
 		}
 	}
@@ -291,6 +357,11 @@ public class AnalizaSemantica implements gramaticaListener {
 	public void enterParsare(gramaticaParser.ParsareContext ctx) {
 		try {
 			fileWriter = new FileWriter("fisier.MIPS");
+			fileWriter.write(".globl main\n");
+			fileWriter.write("j main\n\n");
+			fileWriter.write("exit:\n");
+			fileWriter.write("li $v0, 10\n");
+			fileWriter.write("syscall\n");
 		} catch (IOException e) {
 
 			e.printStackTrace();
@@ -389,8 +460,12 @@ public class AnalizaSemantica implements gramaticaListener {
 							+ " este diferit fata de expresie.");
 					error = true;
 				} else {
-					printMipsAtribuire(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getIndex(),
-							ctx.expr());
+					if (ctx.expr().atom(0) != null) {
+						if (ctx.expr().atom(0).apelareFunctie() == null) {
+							printMipsAtribuire(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getIndex(),
+									ctx.expr());
+						}
+					}
 				}
 			}
 		}
@@ -405,6 +480,14 @@ public class AnalizaSemantica implements gramaticaListener {
 	 */
 	@Override
 	public void exitAtribuire(gramaticaParser.AtribuireContext ctx) {
+		if (ctx.expr() != null) {
+			if (ctx.expr().atom(0) != null) {
+				if (ctx.expr().atom(0).apelareFunctie() != null) {
+					printMipsAtribuire(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getIndex(),
+							ctx.expr());
+				}
+			}
+		}
 	}
 
 	/**
@@ -439,22 +522,7 @@ public class AnalizaSemantica implements gramaticaListener {
 	 */
 	@Override
 	public void enterBloc_conditie(gramaticaParser.Bloc_conditieContext ctx) {
-		gramaticaParser.ExprContext expr = ctx.expr();
-		if (expr.atom().size() == 1) {
-			if (expr.atom(0).STRING() != null) {
-				System.err.println("Tip incorect in blocul de conditie");
-				error = true;
-			}
-			if (expr.atom(0).folosireVariabila() != null) {
-				if (variabile.get(expr.atom(0).folosireVariabila().VARIABILA().toString()).equals("sir")) {
-					System.err.println("Tip incorect in blocul de conditie");
-					error = true;
-				}
-			}
-		}
-		if (!error) {
-			printMipsConditieRecursiv(ctx.expr());
-		}
+		printMipsConditieRecursiv(ctx.expr());
 	}
 
 	/**
@@ -520,28 +588,6 @@ public class AnalizaSemantica implements gramaticaListener {
 	 * </p>
 	 */
 	@Override
-	public void enterScrie(gramaticaParser.ScrieContext ctx) {
-	}
-
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
-	@Override
-	public void exitScrie(gramaticaParser.ScrieContext ctx) {
-	}
-
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
-	@Override
 	public void enterExpr(gramaticaParser.ExprContext ctx) {
 		if (ctx.SI() == null && ctx.SAU() == null) {
 			if (ctx.expr().size() == 2) {
@@ -560,33 +606,7 @@ public class AnalizaSemantica implements gramaticaListener {
 					error = true;
 				}
 			}
-		} else {
-			if (ctx.expr(0).atom().size() == 1) {
-				if (ctx.expr(0).atom(0).STRING() != null) {
-					System.err.println("Tipul folosit nu este bool");
-					error = true;
-				}
-				if (ctx.expr(0).atom(0).folosireVariabila() != null) {
-					if (variabile.get(ctx.expr(0).atom(0).folosireVariabila().VARIABILA().toString()).equals("sir")) {
-						System.err.println("Tipul folosit nu este bool");
-						error = true;
-					}
-				}
-			}
-			if (ctx.expr(1).atom().size() == 1) {
-				if (ctx.expr(1).atom(0).STRING() != null) {
-					System.err.println("Tipul folosit nu este bool");
-					error = true;
-				}
-				if (ctx.expr(1).atom(0).folosireVariabila() != null) {
-					if (variabile.get(ctx.expr(1).atom(0).folosireVariabila().VARIABILA().toString()).equals("sir")) {
-						System.err.println("Tipul folosit nu este bool");
-						error = true;
-					}
-				}
-			}
-		}
-
+		} 
 	}
 
 	/**
@@ -672,8 +692,8 @@ public class AnalizaSemantica implements gramaticaListener {
 		String tip = getTipRecursiv(ctx.expr());
 		while (current.getParent() != null) {
 			if (current instanceof gramaticaParser.DeclarareFunctieContext) {
-				functii.get(((gramaticaParser.DeclarareFunctieContext) current).VARIABILA(0).toString()).third = true;
-				if (!functii.get(((gramaticaParser.DeclarareFunctieContext) current).VARIABILA(0).toString()).first
+				functii.get(((gramaticaParser.DeclarareFunctieContext) current).VARIABILA(0).toString()).isReturning = true;
+				if (!functii.get(((gramaticaParser.DeclarareFunctieContext) current).VARIABILA(0).toString()).funcType
 						.equals(tip)) {
 					System.err.println("Tip returnat invalid");
 					error = true;
@@ -686,7 +706,13 @@ public class AnalizaSemantica implements gramaticaListener {
 
 	@Override
 	public void exitReturn_line(gramaticaParser.Return_lineContext ctx) {
-		// TODO Auto-generated method stub
+		try {
+			printMipsCommand("move", "$v0", "$s1");
+			fileWriter.write("jr $ra\n");
+		} catch (IOException e) {
+
+			e.printStackTrace();
+		}
 
 	}
 

@@ -217,16 +217,6 @@ public interface gramaticaListener extends ParseTreeListener {
 	 */
 	void exitExecuta_pana_cand_parametri(gramaticaParser.Executa_pana_cand_parametriContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link gramaticaParser#scrie}.
-	 * @param ctx the parse tree
-	 */
-	void enterScrie(gramaticaParser.ScrieContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link gramaticaParser#scrie}.
-	 * @param ctx the parse tree
-	 */
-	void exitScrie(gramaticaParser.ScrieContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link gramaticaParser#expr}.
 	 * @param ctx the parse tree
 	 */

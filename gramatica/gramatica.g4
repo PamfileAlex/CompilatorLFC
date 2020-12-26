@@ -50,7 +50,6 @@ linie
  | pentru_parametri
  | apelareFunctie PUNCT_VIRGULA
  | selectare_parametri
- | scrie
  | return_line
  | INTRERUPE PUNCT_VIRGULA
  ;
@@ -115,10 +114,6 @@ executa_pana_cand_parametri
  : EXECUTA bloc PANA_CAND expr PUNCT_VIRGULA
  ;
 
-scrie
- : SCRIERE expr PUNCT_VIRGULA
- ;
-
 expr
  : MINUS expr
  | NU expr
@@ -138,7 +133,6 @@ atom
  | ADEVARAT
  | FALS
  | apelareFunctie
- | STRING
  | CARACTER
  ;
 
@@ -180,9 +174,6 @@ MINUS : '-';
 ADEVARAT: 'adevarat';
 FALS: 'fals';
 
-
-CITIRE : 'CITESTE';
-SCRIERE : 'SCRIE';
 AMPERSAND : '&';
 DIEZ : '#';
 PARANTEZA_D : '(';
@@ -212,17 +203,12 @@ COMENTARIU: '...' ~[\r\n]* -> skip;
 
 SPATIU: (' ' | '\t' | '\n') -> skip;
 
-
 TIP_DATA 
 : TIP_INT | TIP_REAL | TIP_CARACTER | TIP_SIR | TIP_VID | TIP_BOOLEAN
 ;
 
 VARIABILA
  : LITERA (LITERA | CIFRA)* 
- ;
-
-STRING
- : '"' (~["\r\n] | '""')* '"'
  ;
 
 CARACTER : '\'' ~('\'') '\'';
