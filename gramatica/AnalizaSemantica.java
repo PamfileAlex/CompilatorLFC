@@ -116,7 +116,21 @@ public class AnalizaSemantica implements gramaticaListener {
 			if (ctx.atom() != null) {
 				if (ctx.atom(0).INTREG() != null || ctx.atom(0).CARACTER() != null) {
 					fileWriter
-							.write(String.format("addi %s, $0, %d\n", getMipsVariable(index), getValoareRecursiv(ctx)));
+							.write(String.format("addi %s, $0, %d\n", getMipsVariable(index), (int)getValoareRecursiv(ctx)));
+				}
+				if(ctx.atom(0).REAL()!=null) {
+					double d = getValoareRecursiv(ctx);
+					float f = (float) d;
+
+		            boolean lossless = d == f;
+		            if(lossless) {
+		            	fileWriter
+						.write(String.format("addi %s, $0, %s\n", getMipsVariable(index), "0x"+Integer.toHexString(Float.floatToIntBits(f)).toUpperCase()));
+		            }
+		            else {
+		            	fileWriter
+						.write(String.format("addi %s, $0, %s\n", getMipsVariable(index), "0x"+Long.toHexString(Double.doubleToRawLongBits(d))));
+		            }
 				}
 				if (ctx.atom(0).apelareFunctie() != null) {
 					printMipsCommand("move", "$s1", "$v0");
@@ -132,21 +146,24 @@ public class AnalizaSemantica implements gramaticaListener {
 		return String.format("$%d", index);
 	}
 
-	public int getValoareRecursiv(gramaticaParser.ExprContext ctx) {
+	public double getValoareRecursiv(gramaticaParser.ExprContext ctx) {
 		if (ctx.atom().size() == 1) {
 			if (ctx.atom(0).expr() != null) {
 				return getValoareRecursiv(ctx.atom(0).expr());
 			}
 			if (ctx.atom(0).INTREG() != null) {
-				return Integer.valueOf((ctx.atom(0).INTREG().toString()));
+				return Integer.valueOf(ctx.atom(0).INTREG().toString());
 			}
 			if (ctx.atom(0).CARACTER() != null) {
-				return Integer.valueOf((ctx.atom(0).CARACTER().toString().charAt(1)));
+				return Integer.valueOf(ctx.atom(0).CARACTER().toString().charAt(1));
+			}
+			if (ctx.atom(0).REAL()!=null) {
+				return Double.valueOf(ctx.atom(0).REAL().toString());
 			}
 		}
 		if (ctx.expr().size() == 2) {
-			int valoare1 = getValoareRecursiv(ctx.expr(0));
-			int valoare2 = getValoareRecursiv(ctx.expr(1));
+			double valoare1 = getValoareRecursiv(ctx.expr(0));
+			double valoare2 = getValoareRecursiv(ctx.expr(1));
 			if (ctx.PLUS() != null) {
 				return valoare1 + valoare2;
 			}
