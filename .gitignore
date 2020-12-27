@@ -105,3 +105,6 @@ test/
 # Source files
 *.ro
 *.class
+
+#IntelliJ
+gramatica/out/
