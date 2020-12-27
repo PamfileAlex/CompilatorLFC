@@ -21,10 +21,11 @@ public class AnalizaSemantica implements gramaticaListener {
 	int counter = 1;
 	boolean error = false;
 	int counterLoop = 0;
-	int counterElse = 1;
+	int counterElse = 0;
 	int counterEndIf = 0;
 	Stack<Integer> stackIf = new Stack<>();
 	Stack<Integer> stackLoop = new Stack<>();
+	Stack<Integer> stackElse = new Stack<>();
 	HashMap<String, Variabila> variabile = new HashMap<>();
 	HashMap<String, FuncParams<String, Boolean>> functii = new HashMap<>();
 
@@ -308,7 +309,7 @@ public class AnalizaSemantica implements gramaticaListener {
 				if (ctx.VARIABILA(0).toString().equals("main")) {
 					fileWriter.write("\tj exit\n");
 				}
-				if(functii.get(ctx.VARIABILA(0).toString()).funcType.equals("vid")) {
+				else if(functii.get(ctx.VARIABILA(0).toString()).funcType.equals("vid")) {
 					fileWriter.write("\tjr $ra\n");
 				}
 			} catch (IOException e) {
@@ -588,7 +589,8 @@ public class AnalizaSemantica implements gramaticaListener {
 		}
 		try {
 			fileWriter.write(String.format("\tj EndIf%d\n", counterEndIf));
-			printLabelElse(counterElse - 1);
+			printLabelElse(stackElse.peek());
+			stackElse.pop();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -610,7 +612,8 @@ public class AnalizaSemantica implements gramaticaListener {
 			gramaticaParser.Daca_parametriiContext parent2 = (gramaticaParser.Daca_parametriiContext) parent
 					.getParent();
 			if (parent2.bloc_conditie(parent2.ALTFEL().size()) != parent) {
-				String label = String.format("Else%d", counterElse++);
+				String label = String.format("Else%d", ++counterElse);
+				stackElse.push(counterElse);
 				printMipsConditieRecursiv(((gramaticaParser.Bloc_conditieContext) parent).expr(), label);
 			}
 			if (parent2.bloc_declaratii() == null) {
@@ -620,7 +623,8 @@ public class AnalizaSemantica implements gramaticaListener {
 				}
 			} else {
 				if (parent2.bloc_conditie(parent2.ALTFEL().size()) == parent) {
-					String label = String.format("Else%d", counterElse++);
+					String label = String.format("Else%d", ++counterElse);
+					stackElse.push(counterElse);
 					printMipsConditieRecursiv(((gramaticaParser.Bloc_conditieContext) parent).expr(), label);
 				}
 			}
