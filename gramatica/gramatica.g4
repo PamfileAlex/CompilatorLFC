@@ -23,7 +23,7 @@ INTREG
  ;
 
 REAL
- : INTREG PUNCT CIFRA ('e' SEMN CIFRA_NENULA CIFRA)? CIFRA*
+ : INTREG PUNCT CIFRA+ ('e' SEMN? CIFRA_NENULA CIFRA*)? 
  ;
 
 parsare
@@ -130,8 +130,6 @@ atom
  : PARANTEZA_D expr PARANTEZA_I
  | (INTREG | REAL)
  | folosireVariabila
- | ADEVARAT
- | FALS
  | apelareFunctie
  | CARACTER
  ;
@@ -141,7 +139,6 @@ fragment TIP_REAL : 'real';
 fragment TIP_CARACTER : 'character';
 fragment TIP_SIR : 'sir';
 fragment TIP_VID : 'vid';
-fragment TIP_BOOLEAN : 'bool';
 fragment LITERA_MICA : [a-z];
 fragment LITERA_MARE : [A-Z];
 fragment LITERA : LITERA_MICA | LITERA_MARE;
@@ -171,9 +168,6 @@ PROCENT : '%';
 PUTERE : '^';
 PLUS : '+';
 MINUS : '-';
-ADEVARAT: 'adevarat';
-FALS: 'fals';
-
 AMPERSAND : '&';
 DIEZ : '#';
 PARANTEZA_D : '(';
@@ -204,7 +198,7 @@ COMENTARIU: '...' ~[\r\n]* -> skip;
 SPATIU: (' ' | '\t' | '\n') -> skip;
 
 TIP_DATA 
-: TIP_INT | TIP_REAL | TIP_CARACTER | TIP_SIR | TIP_VID | TIP_BOOLEAN
+: TIP_INT | TIP_REAL | TIP_CARACTER | TIP_SIR | TIP_VID
 ;
 
 VARIABILA
