@@ -6,6 +6,8 @@ import java.sql.SQLSyntaxErrorException;
 import java.util.HashMap;
 import java.util.Stack;
 
+import org.antlr.runtime.tree.ParseTree;
+import org.antlr.runtime.tree.Tree;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ErrorNode;
 import org.antlr.v4.runtime.tree.TerminalNode;
@@ -664,7 +666,7 @@ public class AnalizaSemantica implements gramaticaListener {
 	public void enterCat_timp_parametrii(gramaticaParser.Cat_timp_parametriiContext ctx) {
 		printLabelLoop(++counterLoop);
 		stackLoop.push(counterLoop);
-		printMipsConditieRecursiv(ctx.expr(), String.format("L%d", ++counterLoop));
+		printMipsConditieRecursiv(ctx.expr(), String.format("L%d", counterLoop));
 	}
 
 	/**
@@ -682,7 +684,7 @@ public class AnalizaSemantica implements gramaticaListener {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		printLabelLoop(stackLoop.peek() + 1);
+		printEndLoop(stackLoop.peek());
 		stackLoop.pop();
 	}
 
@@ -825,7 +827,9 @@ public class AnalizaSemantica implements gramaticaListener {
 
 	@Override
 	public void enterPentru_parametri(gramaticaParser.Pentru_parametriContext ctx) {
-
+		printLabelLoop(++counterLoop);
+		stackLoop.push(counterLoop);
+		printMipsConditieRecursiv(ctx.expr(0), String.format("L%d", counterLoop));
 	}
 
 	@Override
@@ -835,12 +839,30 @@ public class AnalizaSemantica implements gramaticaListener {
 				variabile.remove(init.declarareVariabila().VARIABILA().toString());
 			}
 		}
+		
+		try {
+			fileWriter.write(String.format("\tj L%d\n", stackLoop.peek()));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		printEndLoop(stackLoop.peek());
+		stackLoop.pop();
 
+	}
+	
+	public void printEndLoop(int value)
+	{
+		try {
+			fileWriter.write(String.format("endLoop%d\n", stackLoop.peek()));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
 	public void enterPentru_initializari(gramaticaParser.Pentru_initializariContext ctx) {
 		// TODO Auto-generated method stub
+		
 
 	}
 
@@ -856,6 +878,26 @@ public class AnalizaSemantica implements gramaticaListener {
 		if (variabile.get(ctx.folosireVariabila().VARIABILA().toString()).equals("sir")) {
 			System.err.println("Operatia nu poate fi realizata pe un sir");
 			error = true;
+		}
+		if(ctx.INCREMENTARE()!=null)
+		{
+			try {
+				fileWriter.write("\taddi "+getMipsVariable(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getIndex()) 
+				+", "+getMipsVariable(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getIndex())+", 1\n");
+			} catch (IOException e) {
+
+				e.printStackTrace();
+			}
+		}
+		if(ctx.DECREMENTARE()!=null)
+		{
+			try {
+				fileWriter.write("\taddi "+getMipsVariable(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getIndex()) 
+				+", "+getMipsVariable(variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getIndex())+", -1\n");
+			} catch (IOException e) {
+
+				e.printStackTrace();
+			}
 		}
 	}
 
@@ -926,12 +968,20 @@ public class AnalizaSemantica implements gramaticaListener {
 	public void enterExecuta_pana_cand_parametri(gramaticaParser.Executa_pana_cand_parametriContext ctx) {
 		printLabelLoop(++counterLoop);
 		stackLoop.push(counterLoop);
+		printMipsConditieRecursiv(ctx.expr(), String.format("L%d", stackLoop.peek()));
+	
 
 	}
 
 	@Override
 	public void exitExecuta_pana_cand_parametri(gramaticaParser.Executa_pana_cand_parametriContext ctx) {
-		printMipsConditieRecursiv(ctx.expr(), String.format("L%d", stackLoop.peek()));
+		
+		try {
+			fileWriter.write(String.format("\tj L%d\n", stackLoop.peek()));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		printEndLoop(stackLoop.peek());
 		stackLoop.pop();
 	}
 
