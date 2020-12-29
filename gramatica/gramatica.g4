@@ -103,7 +103,7 @@ selectare_parametri
  ;
 
 bloc_caz_selectare
- : CAZ expr DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
+ : CAZ expr DOUA_PUNCTE linie* (INTRERUPE PUNCT_VIRGULA)?
  ;
 
 caz_implicit_selectare
