@@ -51,7 +51,6 @@ linie
  | apelareFunctie PUNCT_VIRGULA
  | selectare_parametri
  | return_line
- | INTRERUPE PUNCT_VIRGULA
  ;
 
 
@@ -107,7 +106,7 @@ bloc_caz_selectare
  ;
 
 caz_implicit_selectare
- : IMPLICIT DOUA_PUNCTE linie* INTRERUPE PUNCT_VIRGULA
+ : IMPLICIT DOUA_PUNCTE linie* (INTRERUPE PUNCT_VIRGULA)?
  ;
  
 executa_pana_cand_parametri
