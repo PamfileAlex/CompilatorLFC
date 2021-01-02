@@ -52,11 +52,11 @@ CARACTER=51
 SPACE=52
 OTHER=53
 'returneaza'=3
-'||'=4
-'&&'=5
+'SAU'=4
+'SI'=5
 'NU'=6
-'=='=7
-'!='=8
+'EGAL'=7
+'DIFERIT'=8
 '>'=9
 '<'=10
 '>='=11

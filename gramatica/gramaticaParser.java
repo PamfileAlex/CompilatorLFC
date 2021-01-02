@@ -47,11 +47,11 @@ public class gramaticaParser extends Parser {
 
 	private static String[] makeLiteralNames() {
 		return new String[] {
-			null, null, null, "'returneaza'", "'||'", "'&&'", "'NU'", "'=='", "'!='", 
-			"'>'", "'<'", "'>='", "'<='", "'*'", "'/'", "'+='", "'++'", "'-='", "'--'", 
-			"'*='", "'/='", "'%'", "'^'", "'+'", "'-'", "'&'", "'#'", "'('", "')'", 
-			"'{'", "'}'", "':'", "'.'", "'='", "','", "';'", "'DACA'", "'ALTFEL'", 
-			"'PENTRU'", "'CAT_TIMP'", "'EXECUTA'", "'PANA_CAND'", "'SELECTARE'", 
+			null, null, null, "'returneaza'", "'SAU'", "'SI'", "'NU'", "'EGAL'", 
+			"'DIFERIT'", "'>'", "'<'", "'>='", "'<='", "'*'", "'/'", "'+='", "'++'", 
+			"'-='", "'--'", "'*='", "'/='", "'%'", "'^'", "'+'", "'-'", "'&'", "'#'", 
+			"'('", "')'", "'{'", "'}'", "':'", "'.'", "'='", "','", "';'", "'DACA'", 
+			"'ALTFEL'", "'PENTRU'", "'CAT_TIMP'", "'EXECUTA'", "'PANA_CAND'", "'SELECTARE'", 
 			"'CAZ'", "'IMPLICIT'", "'INTRERUPE'", "'FUNCTIE'"
 		};
 	}
@@ -397,7 +397,7 @@ public class gramaticaParser extends Parser {
 			setState(79);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << RETURN) | (1L << INCREMENTARE) | (1L << DECREMENTARE) | (1L << ACOLADA_D) | (1L << DACA) | (1L << PENTRU) | (1L << CAT_TIMP) | (1L << EXECUTA) | (1L << SELECTARE) | (1L << INTRERUPE) | (1L << FUNCTIE) | (1L << TIP_DATA) | (1L << VARIABILA))) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << RETURN) | (1L << INCREMENTARE) | (1L << DECREMENTARE) | (1L << ACOLADA_D) | (1L << DACA) | (1L << PENTRU) | (1L << CAT_TIMP) | (1L << EXECUTA) | (1L << SELECTARE) | (1L << FUNCTIE) | (1L << TIP_DATA) | (1L << VARIABILA))) != 0)) {
 				{
 				{
 				setState(76);
@@ -458,7 +458,7 @@ public class gramaticaParser extends Parser {
 			setState(88);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << RETURN) | (1L << INCREMENTARE) | (1L << DECREMENTARE) | (1L << ACOLADA_D) | (1L << DACA) | (1L << PENTRU) | (1L << CAT_TIMP) | (1L << EXECUTA) | (1L << SELECTARE) | (1L << INTRERUPE) | (1L << FUNCTIE) | (1L << TIP_DATA) | (1L << VARIABILA))) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << RETURN) | (1L << INCREMENTARE) | (1L << DECREMENTARE) | (1L << ACOLADA_D) | (1L << DACA) | (1L << PENTRU) | (1L << CAT_TIMP) | (1L << EXECUTA) | (1L << SELECTARE) | (1L << FUNCTIE) | (1L << TIP_DATA) | (1L << VARIABILA))) != 0)) {
 				{
 				{
 				setState(85);
@@ -576,7 +576,6 @@ public class gramaticaParser extends Parser {
 		public Return_lineContext return_line() {
 			return getRuleContext(Return_lineContext.class,0);
 		}
-		public TerminalNode INTRERUPE() { return getToken(gramaticaParser.INTRERUPE, 0); }
 		public LinieContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -595,7 +594,7 @@ public class gramaticaParser extends Parser {
 		LinieContext _localctx = new LinieContext(_ctx, getState());
 		enterRule(_localctx, 14, RULE_linie);
 		try {
-			setState(121);
+			setState(119);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,6,_ctx) ) {
 			case 1:
@@ -690,15 +689,6 @@ public class gramaticaParser extends Parser {
 				return_line();
 				}
 				break;
-			case 13:
-				enterOuterAlt(_localctx, 13);
-				{
-				setState(119);
-				match(INTRERUPE);
-				setState(120);
-				match(PUNCT_VIRGULA);
-				}
-				break;
 			}
 		}
 		catch (RecognitionException re) {
@@ -742,61 +732,61 @@ public class gramaticaParser extends Parser {
 		AtribuireContext _localctx = new AtribuireContext(_ctx, getState());
 		enterRule(_localctx, 16, RULE_atribuire);
 		try {
-			setState(143);
+			setState(141);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,7,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(123);
+				setState(121);
 				folosireVariabila();
-				setState(124);
+				setState(122);
 				match(ATRIBUIRE);
-				setState(125);
+				setState(123);
 				expr(0);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(127);
+				setState(125);
 				folosireVariabila();
-				setState(128);
+				setState(126);
 				match(PLUS_ATR);
-				setState(129);
+				setState(127);
 				expr(0);
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(131);
+				setState(129);
 				folosireVariabila();
-				setState(132);
+				setState(130);
 				match(MINUS_ATR);
-				setState(133);
+				setState(131);
 				expr(0);
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(135);
+				setState(133);
 				folosireVariabila();
-				setState(136);
+				setState(134);
 				match(IMPARTIRE_ATR);
-				setState(137);
+				setState(135);
 				expr(0);
 				}
 				break;
 			case 5:
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(139);
+				setState(137);
 				folosireVariabila();
-				setState(140);
+				setState(138);
 				match(INMULTIRE_ATR);
-				setState(141);
+				setState(139);
 				expr(0);
 				}
 				break;
@@ -852,38 +842,38 @@ public class gramaticaParser extends Parser {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(145);
+			setState(143);
 			match(DACA);
-			setState(146);
+			setState(144);
 			bloc_conditie();
-			setState(152);
+			setState(150);
 			_errHandler.sync(this);
 			_alt = getInterpreter().adaptivePredict(_input,8,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					{
 					{
-					setState(147);
+					setState(145);
 					match(ALTFEL);
-					setState(148);
+					setState(146);
 					match(DACA);
-					setState(149);
+					setState(147);
 					bloc_conditie();
 					}
 					} 
 				}
-				setState(154);
+				setState(152);
 				_errHandler.sync(this);
 				_alt = getInterpreter().adaptivePredict(_input,8,_ctx);
 			}
-			setState(157);
+			setState(155);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,9,_ctx) ) {
 			case 1:
 				{
-				setState(155);
+				setState(153);
 				match(ALTFEL);
-				setState(156);
+				setState(154);
 				bloc_declaratii();
 				}
 				break;
@@ -928,9 +918,9 @@ public class gramaticaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(159);
+			setState(157);
 			expr(0);
-			setState(160);
+			setState(158);
 			bloc_declaratii();
 			}
 		}
@@ -970,20 +960,20 @@ public class gramaticaParser extends Parser {
 		Bloc_declaratiiContext _localctx = new Bloc_declaratiiContext(_ctx, getState());
 		enterRule(_localctx, 22, RULE_bloc_declaratii);
 		try {
-			setState(164);
+			setState(162);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,10,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(162);
+				setState(160);
 				bloc();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(163);
+				setState(161);
 				linie();
 				}
 				break;
@@ -1028,11 +1018,11 @@ public class gramaticaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(166);
+			setState(164);
 			match(CAT_TIMP);
-			setState(167);
+			setState(165);
 			expr(0);
-			setState(168);
+			setState(166);
 			bloc();
 			}
 		}
@@ -1097,59 +1087,59 @@ public class gramaticaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(170);
+			setState(168);
 			match(PENTRU);
-			setState(171);
+			setState(169);
 			match(PARANTEZA_D);
-			setState(175);
+			setState(173);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==TIP_DATA || _la==VARIABILA) {
 				{
 				{
-				setState(172);
+				setState(170);
 				pentru_initializari();
 				}
 				}
-				setState(177);
+				setState(175);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(178);
+			setState(176);
 			match(PUNCT_VIRGULA);
-			setState(182);
+			setState(180);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << INTREG) | (1L << REAL) | (1L << NU) | (1L << MINUS) | (1L << PARANTEZA_D) | (1L << VARIABILA) | (1L << CARACTER))) != 0)) {
 				{
 				{
-				setState(179);
+				setState(177);
 				expr(0);
 				}
 				}
-				setState(184);
+				setState(182);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(185);
+			setState(183);
 			match(PUNCT_VIRGULA);
-			setState(189);
+			setState(187);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << INCREMENTARE) | (1L << DECREMENTARE) | (1L << VARIABILA))) != 0)) {
 				{
 				{
-				setState(186);
+				setState(184);
 				pentru_operatii();
 				}
 				}
-				setState(191);
+				setState(189);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(192);
+			setState(190);
 			match(PARANTEZA_I);
-			setState(193);
+			setState(191);
 			bloc();
 			}
 		}
@@ -1193,30 +1183,30 @@ public class gramaticaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(197);
+			setState(195);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case VARIABILA:
 				{
-				setState(195);
+				setState(193);
 				atribuire();
 				}
 				break;
 			case TIP_DATA:
 				{
-				setState(196);
+				setState(194);
 				declarareVariabila();
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
 			}
-			setState(200);
+			setState(198);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==VIRGULA) {
 				{
-				setState(199);
+				setState(197);
 				match(VIRGULA);
 				}
 			}
@@ -1263,28 +1253,28 @@ public class gramaticaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(204);
+			setState(202);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,16,_ctx) ) {
 			case 1:
 				{
-				setState(202);
+				setState(200);
 				incrementari_decrementari();
 				}
 				break;
 			case 2:
 				{
-				setState(203);
+				setState(201);
 				atribuire();
 				}
 				break;
 			}
-			setState(207);
+			setState(205);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==VIRGULA) {
 				{
-				setState(206);
+				setState(204);
 				match(VIRGULA);
 				}
 			}
@@ -1326,42 +1316,42 @@ public class gramaticaParser extends Parser {
 		Incrementari_decrementariContext _localctx = new Incrementari_decrementariContext(_ctx, getState());
 		enterRule(_localctx, 32, RULE_incrementari_decrementari);
 		try {
-			setState(219);
+			setState(217);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,18,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(209);
+				setState(207);
 				folosireVariabila();
-				setState(210);
+				setState(208);
 				match(INCREMENTARE);
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(212);
+				setState(210);
 				folosireVariabila();
-				setState(213);
+				setState(211);
 				match(DECREMENTARE);
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(215);
+				setState(213);
 				match(INCREMENTARE);
-				setState(216);
+				setState(214);
 				folosireVariabila();
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(217);
+				setState(215);
 				match(DECREMENTARE);
-				setState(218);
+				setState(216);
 				folosireVariabila();
 				}
 				break;
@@ -1380,11 +1370,9 @@ public class gramaticaParser extends Parser {
 
 	public static class Selectare_parametriContext extends ParserRuleContext {
 		public TerminalNode SELECTARE() { return getToken(gramaticaParser.SELECTARE, 0); }
-		public TerminalNode PARANTEZA_D() { return getToken(gramaticaParser.PARANTEZA_D, 0); }
 		public FolosireVariabilaContext folosireVariabila() {
 			return getRuleContext(FolosireVariabilaContext.class,0);
 		}
-		public TerminalNode PARANTEZA_I() { return getToken(gramaticaParser.PARANTEZA_I, 0); }
 		public TerminalNode ACOLADA_D() { return getToken(gramaticaParser.ACOLADA_D, 0); }
 		public TerminalNode ACOLADA_I() { return getToken(gramaticaParser.ACOLADA_I, 0); }
 		public List<Bloc_caz_selectareContext> bloc_caz_selectare() {
@@ -1417,41 +1405,37 @@ public class gramaticaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(221);
+			setState(219);
 			match(SELECTARE);
-			setState(222);
-			match(PARANTEZA_D);
-			setState(223);
+			setState(220);
 			folosireVariabila();
-			setState(224);
-			match(PARANTEZA_I);
-			setState(225);
+			setState(221);
 			match(ACOLADA_D);
-			setState(229);
+			setState(225);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==CAZ) {
 				{
 				{
-				setState(226);
+				setState(222);
 				bloc_caz_selectare();
 				}
 				}
-				setState(231);
+				setState(227);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(233);
+			setState(229);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==IMPLICIT) {
 				{
-				setState(232);
+				setState(228);
 				caz_implicit_selectare();
 				}
 			}
 
-			setState(235);
+			setState(231);
 			match(ACOLADA_I);
 			}
 		}
@@ -1472,14 +1456,14 @@ public class gramaticaParser extends Parser {
 			return getRuleContext(ExprContext.class,0);
 		}
 		public TerminalNode DOUA_PUNCTE() { return getToken(gramaticaParser.DOUA_PUNCTE, 0); }
-		public TerminalNode INTRERUPE() { return getToken(gramaticaParser.INTRERUPE, 0); }
-		public TerminalNode PUNCT_VIRGULA() { return getToken(gramaticaParser.PUNCT_VIRGULA, 0); }
 		public List<LinieContext> linie() {
 			return getRuleContexts(LinieContext.class);
 		}
 		public LinieContext linie(int i) {
 			return getRuleContext(LinieContext.class,i);
 		}
+		public TerminalNode INTRERUPE() { return getToken(gramaticaParser.INTRERUPE, 0); }
+		public TerminalNode PUNCT_VIRGULA() { return getToken(gramaticaParser.PUNCT_VIRGULA, 0); }
 		public Bloc_caz_selectareContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -1497,36 +1481,42 @@ public class gramaticaParser extends Parser {
 	public final Bloc_caz_selectareContext bloc_caz_selectare() throws RecognitionException {
 		Bloc_caz_selectareContext _localctx = new Bloc_caz_selectareContext(_ctx, getState());
 		enterRule(_localctx, 36, RULE_bloc_caz_selectare);
+		int _la;
 		try {
-			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(237);
+			setState(233);
 			match(CAZ);
-			setState(238);
+			setState(234);
 			expr(0);
-			setState(239);
+			setState(235);
 			match(DOUA_PUNCTE);
-			setState(243);
+			setState(239);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,21,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(240);
-					linie();
-					}
-					} 
+			_la = _input.LA(1);
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << RETURN) | (1L << INCREMENTARE) | (1L << DECREMENTARE) | (1L << ACOLADA_D) | (1L << DACA) | (1L << PENTRU) | (1L << CAT_TIMP) | (1L << EXECUTA) | (1L << SELECTARE) | (1L << FUNCTIE) | (1L << TIP_DATA) | (1L << VARIABILA))) != 0)) {
+				{
+				{
+				setState(236);
+				linie();
 				}
-				setState(245);
+				}
+				setState(241);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,21,_ctx);
+				_la = _input.LA(1);
 			}
-			setState(246);
-			match(INTRERUPE);
-			setState(247);
-			match(PUNCT_VIRGULA);
+			setState(244);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==INTRERUPE) {
+				{
+				setState(242);
+				match(INTRERUPE);
+				setState(243);
+				match(PUNCT_VIRGULA);
+				}
+			}
+
 			}
 		}
 		catch (RecognitionException re) {
@@ -1543,14 +1533,14 @@ public class gramaticaParser extends Parser {
 	public static class Caz_implicit_selectareContext extends ParserRuleContext {
 		public TerminalNode IMPLICIT() { return getToken(gramaticaParser.IMPLICIT, 0); }
 		public TerminalNode DOUA_PUNCTE() { return getToken(gramaticaParser.DOUA_PUNCTE, 0); }
-		public TerminalNode INTRERUPE() { return getToken(gramaticaParser.INTRERUPE, 0); }
-		public TerminalNode PUNCT_VIRGULA() { return getToken(gramaticaParser.PUNCT_VIRGULA, 0); }
 		public List<LinieContext> linie() {
 			return getRuleContexts(LinieContext.class);
 		}
 		public LinieContext linie(int i) {
 			return getRuleContext(LinieContext.class,i);
 		}
+		public TerminalNode INTRERUPE() { return getToken(gramaticaParser.INTRERUPE, 0); }
+		public TerminalNode PUNCT_VIRGULA() { return getToken(gramaticaParser.PUNCT_VIRGULA, 0); }
 		public Caz_implicit_selectareContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -1568,34 +1558,40 @@ public class gramaticaParser extends Parser {
 	public final Caz_implicit_selectareContext caz_implicit_selectare() throws RecognitionException {
 		Caz_implicit_selectareContext _localctx = new Caz_implicit_selectareContext(_ctx, getState());
 		enterRule(_localctx, 38, RULE_caz_implicit_selectare);
+		int _la;
 		try {
-			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(249);
+			setState(246);
 			match(IMPLICIT);
-			setState(250);
+			setState(247);
 			match(DOUA_PUNCTE);
-			setState(254);
+			setState(251);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,22,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					{
-					{
-					setState(251);
-					linie();
-					}
-					} 
+			_la = _input.LA(1);
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << RETURN) | (1L << INCREMENTARE) | (1L << DECREMENTARE) | (1L << ACOLADA_D) | (1L << DACA) | (1L << PENTRU) | (1L << CAT_TIMP) | (1L << EXECUTA) | (1L << SELECTARE) | (1L << FUNCTIE) | (1L << TIP_DATA) | (1L << VARIABILA))) != 0)) {
+				{
+				{
+				setState(248);
+				linie();
 				}
-				setState(256);
+				}
+				setState(253);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,22,_ctx);
+				_la = _input.LA(1);
 			}
-			setState(257);
-			match(INTRERUPE);
-			setState(258);
-			match(PUNCT_VIRGULA);
+			setState(256);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==INTRERUPE) {
+				{
+				setState(254);
+				match(INTRERUPE);
+				setState(255);
+				match(PUNCT_VIRGULA);
+				}
+			}
+
 			}
 		}
 		catch (RecognitionException re) {
@@ -1639,15 +1635,15 @@ public class gramaticaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(260);
+			setState(258);
 			match(EXECUTA);
-			setState(261);
+			setState(259);
 			bloc();
-			setState(262);
+			setState(260);
 			match(PANA_CAND);
-			setState(263);
+			setState(261);
 			expr(0);
-			setState(264);
+			setState(262);
 			match(PUNCT_VIRGULA);
 			}
 		}
@@ -1672,22 +1668,21 @@ public class gramaticaParser extends Parser {
 			return getRuleContext(ExprContext.class,i);
 		}
 		public TerminalNode NU() { return getToken(gramaticaParser.NU, 0); }
-		public List<AtomContext> atom() {
-			return getRuleContexts(AtomContext.class);
+		public TerminalNode PARANTEZA_D() { return getToken(gramaticaParser.PARANTEZA_D, 0); }
+		public TerminalNode PARANTEZA_I() { return getToken(gramaticaParser.PARANTEZA_I, 0); }
+		public AtomContext atom() {
+			return getRuleContext(AtomContext.class,0);
 		}
-		public AtomContext atom(int i) {
-			return getRuleContext(AtomContext.class,i);
-		}
+		public TerminalNode INMULTIRE() { return getToken(gramaticaParser.INMULTIRE, 0); }
+		public TerminalNode IMPARTIRE() { return getToken(gramaticaParser.IMPARTIRE, 0); }
+		public TerminalNode PROCENT() { return getToken(gramaticaParser.PROCENT, 0); }
+		public TerminalNode PLUS() { return getToken(gramaticaParser.PLUS, 0); }
 		public TerminalNode MIC_EGAL() { return getToken(gramaticaParser.MIC_EGAL, 0); }
 		public TerminalNode MARE_EGAL() { return getToken(gramaticaParser.MARE_EGAL, 0); }
 		public TerminalNode MIC() { return getToken(gramaticaParser.MIC, 0); }
 		public TerminalNode MARE() { return getToken(gramaticaParser.MARE, 0); }
 		public TerminalNode EGAL() { return getToken(gramaticaParser.EGAL, 0); }
 		public TerminalNode DIFERIT() { return getToken(gramaticaParser.DIFERIT, 0); }
-		public TerminalNode INMULTIRE() { return getToken(gramaticaParser.INMULTIRE, 0); }
-		public TerminalNode IMPARTIRE() { return getToken(gramaticaParser.IMPARTIRE, 0); }
-		public TerminalNode PROCENT() { return getToken(gramaticaParser.PROCENT, 0); }
-		public TerminalNode PLUS() { return getToken(gramaticaParser.PLUS, 0); }
 		public TerminalNode SI() { return getToken(gramaticaParser.SI, 0); }
 		public TerminalNode SAU() { return getToken(gramaticaParser.SAU, 0); }
 		public ExprContext(ParserRuleContext parent, int invokingState) {
@@ -1720,74 +1715,51 @@ public class gramaticaParser extends Parser {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(280);
+			setState(274);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,23,_ctx) ) {
-			case 1:
+			switch (_input.LA(1)) {
+			case MINUS:
+				{
+				setState(265);
+				match(MINUS);
+				setState(266);
+				expr(10);
+				}
+				break;
+			case NU:
 				{
 				setState(267);
-				match(MINUS);
+				match(NU);
 				setState(268);
 				expr(9);
 				}
 				break;
-			case 2:
+			case PARANTEZA_D:
 				{
 				setState(269);
-				match(NU);
+				match(PARANTEZA_D);
 				setState(270);
-				expr(8);
+				expr(0);
+				setState(271);
+				match(PARANTEZA_I);
 				}
 				break;
-			case 3:
+			case INTREG:
+			case REAL:
+			case VARIABILA:
+			case CARACTER:
 				{
-				setState(271);
-				atom();
-				setState(272);
-				((ExprContext)_localctx).op = _input.LT(1);
-				_la = _input.LA(1);
-				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << MARE) | (1L << MIC) | (1L << MARE_EGAL) | (1L << MIC_EGAL))) != 0)) ) {
-					((ExprContext)_localctx).op = (Token)_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
-					consume();
-				}
 				setState(273);
 				atom();
 				}
 				break;
-			case 4:
-				{
-				setState(275);
-				atom();
-				setState(276);
-				((ExprContext)_localctx).op = _input.LT(1);
-				_la = _input.LA(1);
-				if ( !(_la==EGAL || _la==DIFERIT) ) {
-					((ExprContext)_localctx).op = (Token)_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
-					consume();
-				}
-				setState(277);
-				atom();
-				}
-				break;
-			case 5:
-				{
-				setState(279);
-				atom();
-				}
-				break;
+			default:
+				throw new NoViableAltException(this);
 			}
 			_ctx.stop = _input.LT(-1);
 			setState(296);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,25,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,27,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
@@ -1795,14 +1767,14 @@ public class gramaticaParser extends Parser {
 					{
 					setState(294);
 					_errHandler.sync(this);
-					switch ( getInterpreter().adaptivePredict(_input,24,_ctx) ) {
+					switch ( getInterpreter().adaptivePredict(_input,26,_ctx) ) {
 					case 1:
 						{
 						_localctx = new ExprContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(282);
+						setState(276);
 						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
-						setState(283);
+						setState(277);
 						((ExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << INMULTIRE) | (1L << IMPARTIRE) | (1L << PROCENT))) != 0)) ) {
@@ -1813,7 +1785,7 @@ public class gramaticaParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(284);
+						setState(278);
 						expr(8);
 						}
 						break;
@@ -1821,9 +1793,9 @@ public class gramaticaParser extends Parser {
 						{
 						_localctx = new ExprContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(285);
+						setState(279);
 						if (!(precpred(_ctx, 6))) throw new FailedPredicateException(this, "precpred(_ctx, 6)");
-						setState(286);
+						setState(280);
 						((ExprContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(_la==PLUS || _la==MINUS) ) {
@@ -1834,11 +1806,53 @@ public class gramaticaParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(287);
+						setState(281);
 						expr(7);
 						}
 						break;
 					case 3:
+						{
+						_localctx = new ExprContext(_parentctx, _parentState);
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(282);
+						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
+						setState(283);
+						((ExprContext)_localctx).op = _input.LT(1);
+						_la = _input.LA(1);
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << MARE) | (1L << MIC) | (1L << MARE_EGAL) | (1L << MIC_EGAL))) != 0)) ) {
+							((ExprContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+						}
+						else {
+							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+							_errHandler.reportMatch(this);
+							consume();
+						}
+						setState(284);
+						expr(6);
+						}
+						break;
+					case 4:
+						{
+						_localctx = new ExprContext(_parentctx, _parentState);
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(285);
+						if (!(precpred(_ctx, 4))) throw new FailedPredicateException(this, "precpred(_ctx, 4)");
+						setState(286);
+						((ExprContext)_localctx).op = _input.LT(1);
+						_la = _input.LA(1);
+						if ( !(_la==EGAL || _la==DIFERIT) ) {
+							((ExprContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+						}
+						else {
+							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+							_errHandler.reportMatch(this);
+							consume();
+						}
+						setState(287);
+						expr(5);
+						}
+						break;
+					case 5:
 						{
 						_localctx = new ExprContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
@@ -1850,7 +1864,7 @@ public class gramaticaParser extends Parser {
 						expr(4);
 						}
 						break;
-					case 4:
+					case 6:
 						{
 						_localctx = new ExprContext(_parentctx, _parentState);
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
@@ -1867,7 +1881,7 @@ public class gramaticaParser extends Parser {
 				}
 				setState(298);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,25,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,27,_ctx);
 			}
 			}
 		}
@@ -1883,11 +1897,6 @@ public class gramaticaParser extends Parser {
 	}
 
 	public static class AtomContext extends ParserRuleContext {
-		public TerminalNode PARANTEZA_D() { return getToken(gramaticaParser.PARANTEZA_D, 0); }
-		public ExprContext expr() {
-			return getRuleContext(ExprContext.class,0);
-		}
-		public TerminalNode PARANTEZA_I() { return getToken(gramaticaParser.PARANTEZA_I, 0); }
 		public TerminalNode INTREG() { return getToken(gramaticaParser.INTREG, 0); }
 		public TerminalNode REAL() { return getToken(gramaticaParser.REAL, 0); }
 		public FolosireVariabilaContext folosireVariabila() {
@@ -1916,24 +1925,13 @@ public class gramaticaParser extends Parser {
 		enterRule(_localctx, 44, RULE_atom);
 		int _la;
 		try {
-			setState(307);
+			setState(303);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,26,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,28,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
 				setState(299);
-				match(PARANTEZA_D);
-				setState(300);
-				expr(0);
-				setState(301);
-				match(PARANTEZA_I);
-				}
-				break;
-			case 2:
-				enterOuterAlt(_localctx, 2);
-				{
-				setState(303);
 				_la = _input.LA(1);
 				if ( !(_la==INTREG || _la==REAL) ) {
 				_errHandler.recoverInline(this);
@@ -1945,24 +1943,24 @@ public class gramaticaParser extends Parser {
 				}
 				}
 				break;
+			case 2:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(300);
+				folosireVariabila();
+				}
+				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(304);
-				folosireVariabila();
+				setState(301);
+				apelareFunctie();
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(305);
-				apelareFunctie();
-				}
-				break;
-			case 5:
-				enterOuterAlt(_localctx, 5);
-				{
-				setState(306);
+				setState(302);
 				match(CARACTER);
 				}
 				break;
@@ -1993,15 +1991,19 @@ public class gramaticaParser extends Parser {
 		case 1:
 			return precpred(_ctx, 6);
 		case 2:
-			return precpred(_ctx, 3);
+			return precpred(_ctx, 5);
 		case 3:
+			return precpred(_ctx, 4);
+		case 4:
+			return precpred(_ctx, 3);
+		case 5:
 			return precpred(_ctx, 2);
 		}
 		return true;
 	}
 
 	public static final String _serializedATN =
-		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3\67\u0138\4\2\t\2"+
+		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3\67\u0134\4\2\t\2"+
 		"\4\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\4\n\t\n\4\13"+
 		"\t\13\4\f\t\f\4\r\t\r\4\16\t\16\4\17\t\17\4\20\t\20\4\21\t\21\4\22\t\22"+
 		"\4\23\t\23\4\24\t\24\4\25\t\25\4\26\t\26\4\27\t\27\4\30\t\30\3\2\3\2\3"+
@@ -2009,29 +2011,29 @@ public class gramaticaParser extends Parser {
 		"\4\3\4\3\4\3\4\3\5\3\5\3\5\5\5K\n\5\3\5\3\5\3\6\7\6P\n\6\f\6\16\6S\13"+
 		"\6\3\6\3\6\3\7\3\7\7\7Y\n\7\f\7\16\7\\\13\7\3\7\3\7\3\b\3\b\5\bb\n\b\3"+
 		"\b\3\b\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t"+
-		"\3\t\3\t\3\t\3\t\3\t\3\t\5\t|\n\t\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n"+
-		"\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\5\n\u0092\n\n\3\13\3\13\3"+
-		"\13\3\13\3\13\7\13\u0099\n\13\f\13\16\13\u009c\13\13\3\13\3\13\5\13\u00a0"+
-		"\n\13\3\f\3\f\3\f\3\r\3\r\5\r\u00a7\n\r\3\16\3\16\3\16\3\16\3\17\3\17"+
-		"\3\17\7\17\u00b0\n\17\f\17\16\17\u00b3\13\17\3\17\3\17\7\17\u00b7\n\17"+
-		"\f\17\16\17\u00ba\13\17\3\17\3\17\7\17\u00be\n\17\f\17\16\17\u00c1\13"+
-		"\17\3\17\3\17\3\17\3\20\3\20\5\20\u00c8\n\20\3\20\5\20\u00cb\n\20\3\21"+
-		"\3\21\5\21\u00cf\n\21\3\21\5\21\u00d2\n\21\3\22\3\22\3\22\3\22\3\22\3"+
-		"\22\3\22\3\22\3\22\3\22\5\22\u00de\n\22\3\23\3\23\3\23\3\23\3\23\3\23"+
-		"\7\23\u00e6\n\23\f\23\16\23\u00e9\13\23\3\23\5\23\u00ec\n\23\3\23\3\23"+
-		"\3\24\3\24\3\24\3\24\7\24\u00f4\n\24\f\24\16\24\u00f7\13\24\3\24\3\24"+
-		"\3\24\3\25\3\25\3\25\7\25\u00ff\n\25\f\25\16\25\u0102\13\25\3\25\3\25"+
-		"\3\25\3\26\3\26\3\26\3\26\3\26\3\26\3\27\3\27\3\27\3\27\3\27\3\27\3\27"+
-		"\3\27\3\27\3\27\3\27\3\27\3\27\3\27\5\27\u011b\n\27\3\27\3\27\3\27\3\27"+
-		"\3\27\3\27\3\27\3\27\3\27\3\27\3\27\3\27\7\27\u0129\n\27\f\27\16\27\u012c"+
-		"\13\27\3\30\3\30\3\30\3\30\3\30\3\30\3\30\3\30\5\30\u0136\n\30\3\30\2"+
-		"\3,\31\2\4\6\b\n\f\16\20\22\24\26\30\32\34\36 \"$&(*,.\2\b\3\2\33\34\3"+
-		"\2\13\16\3\2\t\n\4\2\17\20\27\27\3\2\31\32\3\2\3\4\2\u0153\2\60\3\2\2"+
-		"\2\48\3\2\2\2\6:\3\2\2\2\bG\3\2\2\2\nQ\3\2\2\2\fV\3\2\2\2\16_\3\2\2\2"+
-		"\20{\3\2\2\2\22\u0091\3\2\2\2\24\u0093\3\2\2\2\26\u00a1\3\2\2\2\30\u00a6"+
-		"\3\2\2\2\32\u00a8\3\2\2\2\34\u00ac\3\2\2\2\36\u00c7\3\2\2\2 \u00ce\3\2"+
-		"\2\2\"\u00dd\3\2\2\2$\u00df\3\2\2\2&\u00ef\3\2\2\2(\u00fb\3\2\2\2*\u0106"+
-		"\3\2\2\2,\u011a\3\2\2\2.\u0135\3\2\2\2\60\61\7\64\2\2\61\3\3\2\2\2\62"+
+		"\3\t\3\t\3\t\3\t\5\tz\n\t\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n"+
+		"\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\5\n\u0090\n\n\3\13\3\13\3\13\3\13"+
+		"\3\13\7\13\u0097\n\13\f\13\16\13\u009a\13\13\3\13\3\13\5\13\u009e\n\13"+
+		"\3\f\3\f\3\f\3\r\3\r\5\r\u00a5\n\r\3\16\3\16\3\16\3\16\3\17\3\17\3\17"+
+		"\7\17\u00ae\n\17\f\17\16\17\u00b1\13\17\3\17\3\17\7\17\u00b5\n\17\f\17"+
+		"\16\17\u00b8\13\17\3\17\3\17\7\17\u00bc\n\17\f\17\16\17\u00bf\13\17\3"+
+		"\17\3\17\3\17\3\20\3\20\5\20\u00c6\n\20\3\20\5\20\u00c9\n\20\3\21\3\21"+
+		"\5\21\u00cd\n\21\3\21\5\21\u00d0\n\21\3\22\3\22\3\22\3\22\3\22\3\22\3"+
+		"\22\3\22\3\22\3\22\5\22\u00dc\n\22\3\23\3\23\3\23\3\23\7\23\u00e2\n\23"+
+		"\f\23\16\23\u00e5\13\23\3\23\5\23\u00e8\n\23\3\23\3\23\3\24\3\24\3\24"+
+		"\3\24\7\24\u00f0\n\24\f\24\16\24\u00f3\13\24\3\24\3\24\5\24\u00f7\n\24"+
+		"\3\25\3\25\3\25\7\25\u00fc\n\25\f\25\16\25\u00ff\13\25\3\25\3\25\5\25"+
+		"\u0103\n\25\3\26\3\26\3\26\3\26\3\26\3\26\3\27\3\27\3\27\3\27\3\27\3\27"+
+		"\3\27\3\27\3\27\3\27\5\27\u0115\n\27\3\27\3\27\3\27\3\27\3\27\3\27\3\27"+
+		"\3\27\3\27\3\27\3\27\3\27\3\27\3\27\3\27\3\27\3\27\3\27\7\27\u0129\n\27"+
+		"\f\27\16\27\u012c\13\27\3\30\3\30\3\30\3\30\5\30\u0132\n\30\3\30\2\3,"+
+		"\31\2\4\6\b\n\f\16\20\22\24\26\30\32\34\36 \"$&(*,.\2\b\3\2\33\34\4\2"+
+		"\17\20\27\27\3\2\31\32\3\2\13\16\3\2\t\n\3\2\3\4\2\u0150\2\60\3\2\2\2"+
+		"\48\3\2\2\2\6:\3\2\2\2\bG\3\2\2\2\nQ\3\2\2\2\fV\3\2\2\2\16_\3\2\2\2\20"+
+		"y\3\2\2\2\22\u008f\3\2\2\2\24\u0091\3\2\2\2\26\u009f\3\2\2\2\30\u00a4"+
+		"\3\2\2\2\32\u00a6\3\2\2\2\34\u00aa\3\2\2\2\36\u00c5\3\2\2\2 \u00cc\3\2"+
+		"\2\2\"\u00db\3\2\2\2$\u00dd\3\2\2\2&\u00eb\3\2\2\2(\u00f8\3\2\2\2*\u0104"+
+		"\3\2\2\2,\u0114\3\2\2\2.\u0131\3\2\2\2\60\61\7\64\2\2\61\3\3\2\2\2\62"+
 		"\63\7\63\2\2\63\64\7\64\2\2\64\65\7#\2\2\659\5,\27\2\66\67\7\63\2\2\67"+
 		"9\7\64\2\28\62\3\2\2\28\66\3\2\2\29\5\3\2\2\2:;\7\60\2\2;<\7\64\2\2<@"+
 		"\7\35\2\2=>\7\63\2\2>?\t\2\2\2?A\7\64\2\2@=\3\2\2\2@A\3\2\2\2AB\3\2\2"+
@@ -2041,74 +2043,74 @@ public class gramaticaParser extends Parser {
 		"\2TU\7\2\2\3U\13\3\2\2\2VZ\7\37\2\2WY\5\20\t\2XW\3\2\2\2Y\\\3\2\2\2ZX"+
 		"\3\2\2\2Z[\3\2\2\2[]\3\2\2\2\\Z\3\2\2\2]^\7 \2\2^\r\3\2\2\2_a\7\5\2\2"+
 		"`b\5,\27\2a`\3\2\2\2ab\3\2\2\2bc\3\2\2\2cd\7%\2\2d\17\3\2\2\2ef\5\4\3"+
-		"\2fg\7%\2\2g|\3\2\2\2h|\5\f\7\2i|\5\6\4\2jk\5\22\n\2kl\7%\2\2l|\3\2\2"+
-		"\2mn\5\"\22\2no\7%\2\2o|\3\2\2\2p|\5\24\13\2q|\5*\26\2r|\5\32\16\2s|\5"+
-		"\34\17\2tu\5\b\5\2uv\7%\2\2v|\3\2\2\2w|\5$\23\2x|\5\16\b\2yz\7/\2\2z|"+
-		"\7%\2\2{e\3\2\2\2{h\3\2\2\2{i\3\2\2\2{j\3\2\2\2{m\3\2\2\2{p\3\2\2\2{q"+
-		"\3\2\2\2{r\3\2\2\2{s\3\2\2\2{t\3\2\2\2{w\3\2\2\2{x\3\2\2\2{y\3\2\2\2|"+
-		"\21\3\2\2\2}~\5\2\2\2~\177\7#\2\2\177\u0080\5,\27\2\u0080\u0092\3\2\2"+
-		"\2\u0081\u0082\5\2\2\2\u0082\u0083\7\21\2\2\u0083\u0084\5,\27\2\u0084"+
-		"\u0092\3\2\2\2\u0085\u0086\5\2\2\2\u0086\u0087\7\23\2\2\u0087\u0088\5"+
-		",\27\2\u0088\u0092\3\2\2\2\u0089\u008a\5\2\2\2\u008a\u008b\7\26\2\2\u008b"+
-		"\u008c\5,\27\2\u008c\u0092\3\2\2\2\u008d\u008e\5\2\2\2\u008e\u008f\7\25"+
-		"\2\2\u008f\u0090\5,\27\2\u0090\u0092\3\2\2\2\u0091}\3\2\2\2\u0091\u0081"+
-		"\3\2\2\2\u0091\u0085\3\2\2\2\u0091\u0089\3\2\2\2\u0091\u008d\3\2\2\2\u0092"+
-		"\23\3\2\2\2\u0093\u0094\7&\2\2\u0094\u009a\5\26\f\2\u0095\u0096\7\'\2"+
-		"\2\u0096\u0097\7&\2\2\u0097\u0099\5\26\f\2\u0098\u0095\3\2\2\2\u0099\u009c"+
-		"\3\2\2\2\u009a\u0098\3\2\2\2\u009a\u009b\3\2\2\2\u009b\u009f\3\2\2\2\u009c"+
-		"\u009a\3\2\2\2\u009d\u009e\7\'\2\2\u009e\u00a0\5\30\r\2\u009f\u009d\3"+
-		"\2\2\2\u009f\u00a0\3\2\2\2\u00a0\25\3\2\2\2\u00a1\u00a2\5,\27\2\u00a2"+
-		"\u00a3\5\30\r\2\u00a3\27\3\2\2\2\u00a4\u00a7\5\f\7\2\u00a5\u00a7\5\20"+
-		"\t\2\u00a6\u00a4\3\2\2\2\u00a6\u00a5\3\2\2\2\u00a7\31\3\2\2\2\u00a8\u00a9"+
-		"\7)\2\2\u00a9\u00aa\5,\27\2\u00aa\u00ab\5\f\7\2\u00ab\33\3\2\2\2\u00ac"+
-		"\u00ad\7(\2\2\u00ad\u00b1\7\35\2\2\u00ae\u00b0\5\36\20\2\u00af\u00ae\3"+
-		"\2\2\2\u00b0\u00b3\3\2\2\2\u00b1\u00af\3\2\2\2\u00b1\u00b2\3\2\2\2\u00b2"+
-		"\u00b4\3\2\2\2\u00b3\u00b1\3\2\2\2\u00b4\u00b8\7%\2\2\u00b5\u00b7\5,\27"+
-		"\2\u00b6\u00b5\3\2\2\2\u00b7\u00ba\3\2\2\2\u00b8\u00b6\3\2\2\2\u00b8\u00b9"+
-		"\3\2\2\2\u00b9\u00bb\3\2\2\2\u00ba\u00b8\3\2\2\2\u00bb\u00bf\7%\2\2\u00bc"+
-		"\u00be\5 \21\2\u00bd\u00bc\3\2\2\2\u00be\u00c1\3\2\2\2\u00bf\u00bd\3\2"+
-		"\2\2\u00bf\u00c0\3\2\2\2\u00c0\u00c2\3\2\2\2\u00c1\u00bf\3\2\2\2\u00c2"+
-		"\u00c3\7\36\2\2\u00c3\u00c4\5\f\7\2\u00c4\35\3\2\2\2\u00c5\u00c8\5\22"+
-		"\n\2\u00c6\u00c8\5\4\3\2\u00c7\u00c5\3\2\2\2\u00c7\u00c6\3\2\2\2\u00c8"+
-		"\u00ca\3\2\2\2\u00c9\u00cb\7$\2\2\u00ca\u00c9\3\2\2\2\u00ca\u00cb\3\2"+
-		"\2\2\u00cb\37\3\2\2\2\u00cc\u00cf\5\"\22\2\u00cd\u00cf\5\22\n\2\u00ce"+
-		"\u00cc\3\2\2\2\u00ce\u00cd\3\2\2\2\u00cf\u00d1\3\2\2\2\u00d0\u00d2\7$"+
-		"\2\2\u00d1\u00d0\3\2\2\2\u00d1\u00d2\3\2\2\2\u00d2!\3\2\2\2\u00d3\u00d4"+
-		"\5\2\2\2\u00d4\u00d5\7\22\2\2\u00d5\u00de\3\2\2\2\u00d6\u00d7\5\2\2\2"+
-		"\u00d7\u00d8\7\24\2\2\u00d8\u00de\3\2\2\2\u00d9\u00da\7\22\2\2\u00da\u00de"+
-		"\5\2\2\2\u00db\u00dc\7\24\2\2\u00dc\u00de\5\2\2\2\u00dd\u00d3\3\2\2\2"+
-		"\u00dd\u00d6\3\2\2\2\u00dd\u00d9\3\2\2\2\u00dd\u00db\3\2\2\2\u00de#\3"+
-		"\2\2\2\u00df\u00e0\7,\2\2\u00e0\u00e1\7\35\2\2\u00e1\u00e2\5\2\2\2\u00e2"+
-		"\u00e3\7\36\2\2\u00e3\u00e7\7\37\2\2\u00e4\u00e6\5&\24\2\u00e5\u00e4\3"+
-		"\2\2\2\u00e6\u00e9\3\2\2\2\u00e7\u00e5\3\2\2\2\u00e7\u00e8\3\2\2\2\u00e8"+
-		"\u00eb\3\2\2\2\u00e9\u00e7\3\2\2\2\u00ea\u00ec\5(\25\2\u00eb\u00ea\3\2"+
-		"\2\2\u00eb\u00ec\3\2\2\2\u00ec\u00ed\3\2\2\2\u00ed\u00ee\7 \2\2\u00ee"+
-		"%\3\2\2\2\u00ef\u00f0\7-\2\2\u00f0\u00f1\5,\27\2\u00f1\u00f5\7!\2\2\u00f2"+
-		"\u00f4\5\20\t\2\u00f3\u00f2\3\2\2\2\u00f4\u00f7\3\2\2\2\u00f5\u00f3\3"+
-		"\2\2\2\u00f5\u00f6\3\2\2\2\u00f6\u00f8\3\2\2\2\u00f7\u00f5\3\2\2\2\u00f8"+
-		"\u00f9\7/\2\2\u00f9\u00fa\7%\2\2\u00fa\'\3\2\2\2\u00fb\u00fc\7.\2\2\u00fc"+
-		"\u0100\7!\2\2\u00fd\u00ff\5\20\t\2\u00fe\u00fd\3\2\2\2\u00ff\u0102\3\2"+
-		"\2\2\u0100\u00fe\3\2\2\2\u0100\u0101\3\2\2\2\u0101\u0103\3\2\2\2\u0102"+
-		"\u0100\3\2\2\2\u0103\u0104\7/\2\2\u0104\u0105\7%\2\2\u0105)\3\2\2\2\u0106"+
-		"\u0107\7*\2\2\u0107\u0108\5\f\7\2\u0108\u0109\7+\2\2\u0109\u010a\5,\27"+
-		"\2\u010a\u010b\7%\2\2\u010b+\3\2\2\2\u010c\u010d\b\27\1\2\u010d\u010e"+
-		"\7\32\2\2\u010e\u011b\5,\27\13\u010f\u0110\7\b\2\2\u0110\u011b\5,\27\n"+
-		"\u0111\u0112\5.\30\2\u0112\u0113\t\3\2\2\u0113\u0114\5.\30\2\u0114\u011b"+
-		"\3\2\2\2\u0115\u0116\5.\30\2\u0116\u0117\t\4\2\2\u0117\u0118\5.\30\2\u0118"+
-		"\u011b\3\2\2\2\u0119\u011b\5.\30\2\u011a\u010c\3\2\2\2\u011a\u010f\3\2"+
-		"\2\2\u011a\u0111\3\2\2\2\u011a\u0115\3\2\2\2\u011a\u0119\3\2\2\2\u011b"+
-		"\u012a\3\2\2\2\u011c\u011d\f\t\2\2\u011d\u011e\t\5\2\2\u011e\u0129\5,"+
-		"\27\n\u011f\u0120\f\b\2\2\u0120\u0121\t\6\2\2\u0121\u0129\5,\27\t\u0122"+
+		"\2fg\7%\2\2gz\3\2\2\2hz\5\f\7\2iz\5\6\4\2jk\5\22\n\2kl\7%\2\2lz\3\2\2"+
+		"\2mn\5\"\22\2no\7%\2\2oz\3\2\2\2pz\5\24\13\2qz\5*\26\2rz\5\32\16\2sz\5"+
+		"\34\17\2tu\5\b\5\2uv\7%\2\2vz\3\2\2\2wz\5$\23\2xz\5\16\b\2ye\3\2\2\2y"+
+		"h\3\2\2\2yi\3\2\2\2yj\3\2\2\2ym\3\2\2\2yp\3\2\2\2yq\3\2\2\2yr\3\2\2\2"+
+		"ys\3\2\2\2yt\3\2\2\2yw\3\2\2\2yx\3\2\2\2z\21\3\2\2\2{|\5\2\2\2|}\7#\2"+
+		"\2}~\5,\27\2~\u0090\3\2\2\2\177\u0080\5\2\2\2\u0080\u0081\7\21\2\2\u0081"+
+		"\u0082\5,\27\2\u0082\u0090\3\2\2\2\u0083\u0084\5\2\2\2\u0084\u0085\7\23"+
+		"\2\2\u0085\u0086\5,\27\2\u0086\u0090\3\2\2\2\u0087\u0088\5\2\2\2\u0088"+
+		"\u0089\7\26\2\2\u0089\u008a\5,\27\2\u008a\u0090\3\2\2\2\u008b\u008c\5"+
+		"\2\2\2\u008c\u008d\7\25\2\2\u008d\u008e\5,\27\2\u008e\u0090\3\2\2\2\u008f"+
+		"{\3\2\2\2\u008f\177\3\2\2\2\u008f\u0083\3\2\2\2\u008f\u0087\3\2\2\2\u008f"+
+		"\u008b\3\2\2\2\u0090\23\3\2\2\2\u0091\u0092\7&\2\2\u0092\u0098\5\26\f"+
+		"\2\u0093\u0094\7\'\2\2\u0094\u0095\7&\2\2\u0095\u0097\5\26\f\2\u0096\u0093"+
+		"\3\2\2\2\u0097\u009a\3\2\2\2\u0098\u0096\3\2\2\2\u0098\u0099\3\2\2\2\u0099"+
+		"\u009d\3\2\2\2\u009a\u0098\3\2\2\2\u009b\u009c\7\'\2\2\u009c\u009e\5\30"+
+		"\r\2\u009d\u009b\3\2\2\2\u009d\u009e\3\2\2\2\u009e\25\3\2\2\2\u009f\u00a0"+
+		"\5,\27\2\u00a0\u00a1\5\30\r\2\u00a1\27\3\2\2\2\u00a2\u00a5\5\f\7\2\u00a3"+
+		"\u00a5\5\20\t\2\u00a4\u00a2\3\2\2\2\u00a4\u00a3\3\2\2\2\u00a5\31\3\2\2"+
+		"\2\u00a6\u00a7\7)\2\2\u00a7\u00a8\5,\27\2\u00a8\u00a9\5\f\7\2\u00a9\33"+
+		"\3\2\2\2\u00aa\u00ab\7(\2\2\u00ab\u00af\7\35\2\2\u00ac\u00ae\5\36\20\2"+
+		"\u00ad\u00ac\3\2\2\2\u00ae\u00b1\3\2\2\2\u00af\u00ad\3\2\2\2\u00af\u00b0"+
+		"\3\2\2\2\u00b0\u00b2\3\2\2\2\u00b1\u00af\3\2\2\2\u00b2\u00b6\7%\2\2\u00b3"+
+		"\u00b5\5,\27\2\u00b4\u00b3\3\2\2\2\u00b5\u00b8\3\2\2\2\u00b6\u00b4\3\2"+
+		"\2\2\u00b6\u00b7\3\2\2\2\u00b7\u00b9\3\2\2\2\u00b8\u00b6\3\2\2\2\u00b9"+
+		"\u00bd\7%\2\2\u00ba\u00bc\5 \21\2\u00bb\u00ba\3\2\2\2\u00bc\u00bf\3\2"+
+		"\2\2\u00bd\u00bb\3\2\2\2\u00bd\u00be\3\2\2\2\u00be\u00c0\3\2\2\2\u00bf"+
+		"\u00bd\3\2\2\2\u00c0\u00c1\7\36\2\2\u00c1\u00c2\5\f\7\2\u00c2\35\3\2\2"+
+		"\2\u00c3\u00c6\5\22\n\2\u00c4\u00c6\5\4\3\2\u00c5\u00c3\3\2\2\2\u00c5"+
+		"\u00c4\3\2\2\2\u00c6\u00c8\3\2\2\2\u00c7\u00c9\7$\2\2\u00c8\u00c7\3\2"+
+		"\2\2\u00c8\u00c9\3\2\2\2\u00c9\37\3\2\2\2\u00ca\u00cd\5\"\22\2\u00cb\u00cd"+
+		"\5\22\n\2\u00cc\u00ca\3\2\2\2\u00cc\u00cb\3\2\2\2\u00cd\u00cf\3\2\2\2"+
+		"\u00ce\u00d0\7$\2\2\u00cf\u00ce\3\2\2\2\u00cf\u00d0\3\2\2\2\u00d0!\3\2"+
+		"\2\2\u00d1\u00d2\5\2\2\2\u00d2\u00d3\7\22\2\2\u00d3\u00dc\3\2\2\2\u00d4"+
+		"\u00d5\5\2\2\2\u00d5\u00d6\7\24\2\2\u00d6\u00dc\3\2\2\2\u00d7\u00d8\7"+
+		"\22\2\2\u00d8\u00dc\5\2\2\2\u00d9\u00da\7\24\2\2\u00da\u00dc\5\2\2\2\u00db"+
+		"\u00d1\3\2\2\2\u00db\u00d4\3\2\2\2\u00db\u00d7\3\2\2\2\u00db\u00d9\3\2"+
+		"\2\2\u00dc#\3\2\2\2\u00dd\u00de\7,\2\2\u00de\u00df\5\2\2\2\u00df\u00e3"+
+		"\7\37\2\2\u00e0\u00e2\5&\24\2\u00e1\u00e0\3\2\2\2\u00e2\u00e5\3\2\2\2"+
+		"\u00e3\u00e1\3\2\2\2\u00e3\u00e4\3\2\2\2\u00e4\u00e7\3\2\2\2\u00e5\u00e3"+
+		"\3\2\2\2\u00e6\u00e8\5(\25\2\u00e7\u00e6\3\2\2\2\u00e7\u00e8\3\2\2\2\u00e8"+
+		"\u00e9\3\2\2\2\u00e9\u00ea\7 \2\2\u00ea%\3\2\2\2\u00eb\u00ec\7-\2\2\u00ec"+
+		"\u00ed\5,\27\2\u00ed\u00f1\7!\2\2\u00ee\u00f0\5\20\t\2\u00ef\u00ee\3\2"+
+		"\2\2\u00f0\u00f3\3\2\2\2\u00f1\u00ef\3\2\2\2\u00f1\u00f2\3\2\2\2\u00f2"+
+		"\u00f6\3\2\2\2\u00f3\u00f1\3\2\2\2\u00f4\u00f5\7/\2\2\u00f5\u00f7\7%\2"+
+		"\2\u00f6\u00f4\3\2\2\2\u00f6\u00f7\3\2\2\2\u00f7\'\3\2\2\2\u00f8\u00f9"+
+		"\7.\2\2\u00f9\u00fd\7!\2\2\u00fa\u00fc\5\20\t\2\u00fb\u00fa\3\2\2\2\u00fc"+
+		"\u00ff\3\2\2\2\u00fd\u00fb\3\2\2\2\u00fd\u00fe\3\2\2\2\u00fe\u0102\3\2"+
+		"\2\2\u00ff\u00fd\3\2\2\2\u0100\u0101\7/\2\2\u0101\u0103\7%\2\2\u0102\u0100"+
+		"\3\2\2\2\u0102\u0103\3\2\2\2\u0103)\3\2\2\2\u0104\u0105\7*\2\2\u0105\u0106"+
+		"\5\f\7\2\u0106\u0107\7+\2\2\u0107\u0108\5,\27\2\u0108\u0109\7%\2\2\u0109"+
+		"+\3\2\2\2\u010a\u010b\b\27\1\2\u010b\u010c\7\32\2\2\u010c\u0115\5,\27"+
+		"\f\u010d\u010e\7\b\2\2\u010e\u0115\5,\27\13\u010f\u0110\7\35\2\2\u0110"+
+		"\u0111\5,\27\2\u0111\u0112\7\36\2\2\u0112\u0115\3\2\2\2\u0113\u0115\5"+
+		".\30\2\u0114\u010a\3\2\2\2\u0114\u010d\3\2\2\2\u0114\u010f\3\2\2\2\u0114"+
+		"\u0113\3\2\2\2\u0115\u012a\3\2\2\2\u0116\u0117\f\t\2\2\u0117\u0118\t\3"+
+		"\2\2\u0118\u0129\5,\27\n\u0119\u011a\f\b\2\2\u011a\u011b\t\4\2\2\u011b"+
+		"\u0129\5,\27\t\u011c\u011d\f\7\2\2\u011d\u011e\t\5\2\2\u011e\u0129\5,"+
+		"\27\b\u011f\u0120\f\6\2\2\u0120\u0121\t\6\2\2\u0121\u0129\5,\27\7\u0122"+
 		"\u0123\f\5\2\2\u0123\u0124\7\7\2\2\u0124\u0129\5,\27\6\u0125\u0126\f\4"+
-		"\2\2\u0126\u0127\7\6\2\2\u0127\u0129\5,\27\5\u0128\u011c\3\2\2\2\u0128"+
-		"\u011f\3\2\2\2\u0128\u0122\3\2\2\2\u0128\u0125\3\2\2\2\u0129\u012c\3\2"+
-		"\2\2\u012a\u0128\3\2\2\2\u012a\u012b\3\2\2\2\u012b-\3\2\2\2\u012c\u012a"+
-		"\3\2\2\2\u012d\u012e\7\35\2\2\u012e\u012f\5,\27\2\u012f\u0130\7\36\2\2"+
-		"\u0130\u0136\3\2\2\2\u0131\u0136\t\7\2\2\u0132\u0136\5\2\2\2\u0133\u0136"+
-		"\5\b\5\2\u0134\u0136\7\65\2\2\u0135\u012d\3\2\2\2\u0135\u0131\3\2\2\2"+
-		"\u0135\u0132\3\2\2\2\u0135\u0133\3\2\2\2\u0135\u0134\3\2\2\2\u0136/\3"+
-		"\2\2\2\358@JQZa{\u0091\u009a\u009f\u00a6\u00b1\u00b8\u00bf\u00c7\u00ca"+
-		"\u00ce\u00d1\u00dd\u00e7\u00eb\u00f5\u0100\u011a\u0128\u012a\u0135";
+		"\2\2\u0126\u0127\7\6\2\2\u0127\u0129\5,\27\5\u0128\u0116\3\2\2\2\u0128"+
+		"\u0119\3\2\2\2\u0128\u011c\3\2\2\2\u0128\u011f\3\2\2\2\u0128\u0122\3\2"+
+		"\2\2\u0128\u0125\3\2\2\2\u0129\u012c\3\2\2\2\u012a\u0128\3\2\2\2\u012a"+
+		"\u012b\3\2\2\2\u012b-\3\2\2\2\u012c\u012a\3\2\2\2\u012d\u0132\t\7\2\2"+
+		"\u012e\u0132\5\2\2\2\u012f\u0132\5\b\5\2\u0130\u0132\7\65\2\2\u0131\u012d"+
+		"\3\2\2\2\u0131\u012e\3\2\2\2\u0131\u012f\3\2\2\2\u0131\u0130\3\2\2\2\u0132"+
+		"/\3\2\2\2\378@JQZay\u008f\u0098\u009d\u00a4\u00af\u00b6\u00bd\u00c5\u00c8"+
+		"\u00cc\u00cf\u00db\u00e3\u00e7\u00f1\u00f6\u00fd\u0102\u0114\u0128\u012a"+
+		"\u0131";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

@@ -1,26 +1,40 @@
-
 class Variabila {
-	private String tip;
-	private int index;
+    private String tip = "vid";
+    private String offset = null;
 
-	Variabila(String tip, int index) {
-		this.tip = tip;
-		this.index = index;
-	}
+    private int byteNumber = 0;
 
-	public String getTip() {
-		return tip;
-	}
+    Variabila(String tip, String offset) {
+        this.tip = tip;
+        this.offset = offset;
+    }
 
-	public void setTip(String tip) {
-		this.tip = tip;
-	}
+    Variabila()
+    {
 
-	public int getIndex() {
-		return index;
-	}
+    }
 
-	public void setIndex(int index) {
-		this.index = index;
-	}
+    public void setByteNumber(int byteNumber) {
+        this.byteNumber = byteNumber;
+    }
+
+    public int getByteNumber() {
+        return byteNumber;
+    }
+
+    public String getTip() {
+        return tip;
+    }
+
+    public void setTip(String tip) {
+        this.tip = tip;
+    }
+
+    public String getOffset() {
+        return offset;
+    }
+
+    public void setOffset(String offset) {
+        this.offset = offset;
+    }
 }

@@ -98,7 +98,7 @@ pentru_parametri
  ;
 
 selectare_parametri
- : SELECTARE PARANTEZA_D folosireVariabila PARANTEZA_I ACOLADA_D bloc_caz_selectare* caz_implicit_selectare? ACOLADA_I
+ : SELECTARE folosireVariabila ACOLADA_D bloc_caz_selectare* caz_implicit_selectare? ACOLADA_I
  ;
 
 bloc_caz_selectare
@@ -116,18 +116,18 @@ executa_pana_cand_parametri
 expr
  : MINUS expr
  | NU expr
+ | PARANTEZA_D expr PARANTEZA_I
  | expr op=(INMULTIRE | IMPARTIRE| PROCENT) expr
  | expr op=(PLUS | MINUS) expr
- | atom op=(MIC_EGAL |MARE_EGAL| MIC | MARE) atom
- | atom op=(EGAL | DIFERIT) atom
+ | expr op=(MIC_EGAL |MARE_EGAL| MIC | MARE) expr
+ | expr op=(EGAL | DIFERIT) expr
  | expr SI expr
  | expr SAU expr
  | atom
  ;
 
 atom
- : PARANTEZA_D expr PARANTEZA_I
- | (INTREG | REAL)
+ : (INTREG | REAL)
  | folosireVariabila
  | apelareFunctie
  | CARACTER
@@ -135,7 +135,7 @@ atom
 
 fragment TIP_INT : 'intreg';
 fragment TIP_REAL : 'real';
-fragment TIP_CARACTER : 'character';
+fragment TIP_CARACTER : 'caracter';
 fragment TIP_SIR : 'sir';
 fragment TIP_VID : 'vid';
 fragment LITERA_MICA : [a-z];
@@ -146,11 +146,11 @@ fragment CIFRA_NENULA : [1-9];
 fragment SEMN : ('+'|'-');
 
 RETURN: 'returneaza';
-SAU : '||';
-SI : '&&';
+SAU : 'SAU';
+SI : 'SI';
 NU : 'NU';
-EGAL : '==';
-DIFERIT : '!=';
+EGAL : 'EGAL';
+DIFERIT : 'DIFERIT';
 MARE : '>';
 MIC : '<';
 MARE_EGAL : '>=';

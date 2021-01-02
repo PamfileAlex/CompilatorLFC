@@ -1,3 +1,4 @@
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
@@ -20,10 +21,17 @@ public class Main {
 		    gramaticaParser parser = new gramaticaParser(tokens);  //parse the tokens
 
 		    ParseTree tree = parser.parsare(); // parse the content and get the tree
-
+		    Program program= new Program();
 		    ParseTreeWalker walker = new ParseTreeWalker();
-		    walker.walk(new AnalizaSemantica(),tree);
-		    
+		    walker.walk(program,tree);
+		    if(program.errorEncountered()) {
+		    	File myObj = new File("fisier.MIPS"); 
+		        if (myObj.delete()) { 
+		          System.out.println("Deleted the file: " + myObj.getName());
+		        } else {
+		          System.out.println("Failed to delete the file.");
+		        } 
+		    }
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
