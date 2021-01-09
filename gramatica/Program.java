@@ -1,4 +1,3 @@
-// Generated from gramatica.g4 by ANTLR 4.9
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -8,12 +7,6 @@ import java.util.Stack;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ErrorNode;
 import org.antlr.v4.runtime.tree.TerminalNode;
-
-/**
- * This class provides an empty implementation of {@link gramaticaListener},
- * which can be extended to create a listener which only needs to handle a
- * subset of the available methods.
- */
 
 public class Program implements gramaticaListener {
 	FileWriter fileWriter;
@@ -640,13 +633,6 @@ public class Program implements gramaticaListener {
 		return tip1.equals(tip2);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterDeclarareVariabila(gramaticaParser.DeclarareVariabilaContext ctx) {
 		Variabila var = new Variabila();
@@ -703,13 +689,6 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitDeclarareVariabila(gramaticaParser.DeclarareVariabilaContext ctx) {
 		if (ctx.expr() != null && ctx.expr().atom() != null && ctx.expr().atom().apelareFunctie() != null) {
@@ -718,13 +697,6 @@ public class Program implements gramaticaListener {
 
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx) {
 		boolean isRef = false;
@@ -733,14 +705,14 @@ public class Program implements gramaticaListener {
 		}
 		if (ctx.VARIABILA().size() == 2) {
 			functii.put(ctx.VARIABILA(0).toString(),
-					new FuncParams(ctx.TIP_DATA(1).toString(), ctx.TIP_DATA(0).toString(), false, isRef));
+					new FuncParams<>(ctx.TIP_DATA(1).toString(), ctx.TIP_DATA(0).toString(), false, isRef));
 			Variabila var = new Variabila();
 			String variableType = ctx.TIP_DATA(0).toString();
 			var.setTip(variableType);
 			var.setOffset("$a0");
 			variabile.put(ctx.VARIABILA(1).toString(), var);
 		} else {
-			functii.put(ctx.VARIABILA(0).toString(), new FuncParams(ctx.TIP_DATA(0).toString(), "vid", false, isRef));
+			functii.put(ctx.VARIABILA(0).toString(), new FuncParams<>(ctx.TIP_DATA(0).toString(), "vid", false, isRef));
 		}
 		try {
 			fileWriter.write(String.format("\n%s:\n", ctx.VARIABILA(0).toString()));
@@ -749,13 +721,6 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitDeclarareFunctie(gramaticaParser.DeclarareFunctieContext ctx) {
 		if (!functii.get(ctx.VARIABILA(0).toString()).funcType.equals("vid")
@@ -774,19 +739,11 @@ public class Program implements gramaticaListener {
 					fileWriter.write("\tjr $ra\n");
 				}
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterApelareFunctie(gramaticaParser.ApelareFunctieContext ctx) {
 		if (functii.get(ctx.VARIABILA().toString()) == null) {
@@ -851,24 +808,10 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitApelareFunctie(gramaticaParser.ApelareFunctieContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterParsare(gramaticaParser.ParsareContext ctx) {
 		try {
@@ -884,13 +827,6 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitParsare(gramaticaParser.ParsareContext ctx) {
 		if (functii.get("main") == null) {
@@ -905,25 +841,11 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterBloc(gramaticaParser.BlocContext ctx) {
 
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitBloc(gramaticaParser.BlocContext ctx) {
 		for (gramaticaParser.LinieContext linie : ctx.linie()) {
@@ -933,35 +855,14 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterLinie(gramaticaParser.LinieContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitLinie(gramaticaParser.LinieContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterAtribuire(gramaticaParser.AtribuireContext ctx) {
 		String currentVariable = null;
@@ -997,13 +898,6 @@ public class Program implements gramaticaListener {
 
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitAtribuire(gramaticaParser.AtribuireContext ctx) {
 		if (ctx.expr() != null) {
@@ -1016,26 +910,10 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
-	@Override
 	public void enterDaca_parametrii(gramaticaParser.Daca_parametriiContext ctx) {
 		++counterEndIf;
 		stackIf.push(counterEndIf);
 	}
-
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 
 	@Override
 	public void exitDaca_parametrii(gramaticaParser.Daca_parametriiContext ctx) {
@@ -1047,13 +925,6 @@ public class Program implements gramaticaListener {
 		stackIf.pop();
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	public void printLabelElse(int number) {
 		try {
 			fileWriter.write(String.format("Else%d:\n", number));
@@ -1067,13 +938,6 @@ public class Program implements gramaticaListener {
 
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitBloc_conditie(gramaticaParser.Bloc_conditieContext ctx) {
 		gramaticaParser.Daca_parametriiContext parent = (gramaticaParser.Daca_parametriiContext) ctx.getParent();
@@ -1089,13 +953,6 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	public void printConditie(gramaticaParser.ExprContext ctx, String label) {
 		saveValoareInT1(ctx);
 		printMipsCommand("beq", "$t1", "$0", label);
@@ -1127,25 +984,10 @@ public class Program implements gramaticaListener {
 
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitBloc_declaratii(gramaticaParser.Bloc_declaratiiContext ctx) {
 
 	}
-
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 
 	public void printLabelLoop(int number) {
 		try {
@@ -1162,14 +1004,6 @@ public class Program implements gramaticaListener {
 		printConditie(ctx.expr(), String.format("EndLoop%d", counterLoop));
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
-
 	@Override
 	public void exitCat_timp_parametrii(gramaticaParser.Cat_timp_parametriiContext ctx) {
 		try {
@@ -1181,13 +1015,6 @@ public class Program implements gramaticaListener {
 		stackLoop.pop();
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterExpr(gramaticaParser.ExprContext ctx) {
 		if (ctx.SI() == null && ctx.SAU() == null) {
@@ -1202,79 +1029,30 @@ public class Program implements gramaticaListener {
 		}
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitExpr(gramaticaParser.ExprContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterAtom(gramaticaParser.AtomContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitAtom(gramaticaParser.AtomContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void enterEveryRule(ParserRuleContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void exitEveryRule(ParserRuleContext ctx) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void visitTerminal(TerminalNode node) {
 	}
 
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>
-	 * The default implementation does nothing.
-	 * </p>
-	 */
 	@Override
 	public void visitErrorNode(ErrorNode node) {
 	}
@@ -1410,7 +1188,6 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void exitPentru_initializari(gramaticaParser.Pentru_initializariContext ctx) {
-		// TODO Auto-generated method stub
 
 	}
 
@@ -1433,7 +1210,6 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void enterIncrementari_decrementari(gramaticaParser.Incrementari_decrementariContext ctx) {
-		// TODO Auto-generated method stub
 		if (!(ctx.getParent() instanceof gramaticaParser.Pentru_operatiiContext)) {
 			printMipsIncrementariDecrementari(ctx);
 		}
@@ -1441,8 +1217,6 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void exitIncrementari_decrementari(gramaticaParser.Incrementari_decrementariContext ctx) {
-		// TODO Auto-generated method stub
-
 	}
 
 	@Override
@@ -1454,7 +1228,6 @@ public class Program implements gramaticaListener {
 			try {
 				fileWriter.write("\t");
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		}
@@ -1481,7 +1254,6 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void exitSelectare_parametri(gramaticaParser.Selectare_parametriContext ctx) {
-		// TODO Auto-generated method stub
 
 		printEndSelectare(stackSwitch.pop());
 
@@ -1519,33 +1291,6 @@ public class Program implements gramaticaListener {
 				fileWriter.write(
 						String.format("Selectare" + stackSwitch.peek().toString() + "Caz" + (++counterCase) + ":\n"));
 				saveValoareInT1(ctx.expr());
-
-				/*
-				 * if (exprValue == null) { if (ctx.expr().atom() != null) { if
-				 * (ctx.expr().atom().folosireVariabila() != null) {
-				 * 
-				 * fileWriter.write("\tmove $a0 " + "$s0 \n"); } else {
-				 * 
-				 * fileWriter.write("\tmove $a0 " + "$t1" + "\n"); }
-				 * 
-				 * }
-				 * 
-				 * else {
-				 * 
-				 * fileWriter.write("\tli $a0 " + " $t1" + "\n"); } } else { if
-				 * (ctx.expr().atom() != null) { if (ctx.expr().atom().folosireVariabila() !=
-				 * null) {
-				 * 
-				 * fileWriter.write("\tmove $a0 " + "$s0 \n"); } else {
-				 * 
-				 * fileWriter.write("\tli $a0 " + exprValue.intValue() + "\n"); }
-				 * 
-				 * }
-				 * 
-				 * else {
-				 * 
-				 * fileWriter.write("\tli $a0 " + exprValue.intValue() + "\n"); } }
-				 */
 				String jumpCase = ("Selectare" + ((Integer) counterSwitch).toString() + "Caz");
 
 				gramaticaParser.Selectare_parametriContext switchParent = (gramaticaParser.Selectare_parametriContext) ctx
@@ -1567,7 +1312,6 @@ public class Program implements gramaticaListener {
 						variabile.get(switchParent.folosireVariabila().VARIABILA().toString()).getOffset());
 				printMipsCommand("bne", "$s0", "$t1", jumpCase);
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		}
@@ -1582,7 +1326,6 @@ public class Program implements gramaticaListener {
 				fileWriter.write("\tj EndSelectare" + stackSwitch.peek() + "\n");
 
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		}
@@ -1591,7 +1334,6 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void enterCaz_implicit_selectare(gramaticaParser.Caz_implicit_selectareContext ctx) {
-		// TODO Auto-generated method stub
 
 		try {
 			fileWriter.write(String.format("Selectare%dImplicit:\n", stackSwitch.peek()));
@@ -1603,7 +1345,6 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void exitCaz_implicit_selectare(gramaticaParser.Caz_implicit_selectareContext ctx) {
-		// TODO Auto-generated method stub
 
 		try {
 			fileWriter.write(String.format("\tj EndSelectare" + stackSwitch.peek() + "\n"));
@@ -1614,13 +1355,11 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void enterPentru_operatii(gramaticaParser.Pentru_operatiiContext ctx) {
-		// TODO Auto-generated method stub
 
 	}
 
 	@Override
 	public void exitPentru_operatii(gramaticaParser.Pentru_operatiiContext ctx) {
-		// TODO Auto-generated method stub
 
 	}
 
@@ -1647,7 +1386,6 @@ public class Program implements gramaticaListener {
 
 	@Override
 	public void exitFolosireVariabila(gramaticaParser.FolosireVariabilaContext ctx) {
-		// TODO Auto-generated method stub
 
 	}
 }
