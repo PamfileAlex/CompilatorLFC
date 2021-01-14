@@ -252,8 +252,13 @@ public class Program implements gramaticaListener {
 				return Double.valueOf(ctx.atom().REAL().toString());
 			} else if (ctx.atom().folosireVariabila() != null) {
 				++counterTemporar;
-				printMipsCommand("lw", "$t" + counterTemporar,
-						variabile.get(ctx.atom().folosireVariabila().VARIABILA().toString()).getOffset());
+				if (!variabile.get(ctx.atom().folosireVariabila().VARIABILA().toString()).getOffset().equals("$a0")) {
+					printMipsCommand("lw", "$t" + counterTemporar,
+							variabile.get(ctx.atom().folosireVariabila().VARIABILA().toString()).getOffset());
+				}else {
+					printMipsCommand("move", "$t" + counterTemporar,
+							variabile.get(ctx.atom().folosireVariabila().VARIABILA().toString()).getOffset());
+				}
 				return null;
 			}
 		}
@@ -1198,12 +1203,21 @@ public class Program implements gramaticaListener {
 				System.err.println("Operatia nu poate fi realizata pe un sir");
 				error = true;
 			}
+			if(!variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getOffset().equals("$a0")) {
+				printMipsCommand("lw","$t" + ++counterTemporar, variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getOffset());
+			}else {
+				printMipsCommand("move","$t" + ++counterTemporar, variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getOffset());
+			}
+			printMipsCommand("li","$t" + ++counterTemporar, "1");
 			if (ctx.INCREMENTARE() != null) {
-
+				printMipsCommand("add","$t" + (counterTemporar - 1), "$t" + (counterTemporar - 1),"$t" + (counterTemporar));							
 			}
 			if (ctx.DECREMENTARE() != null) {
-
+				printMipsCommand("sub","$t" + (counterTemporar - 1), "$t" + (counterTemporar - 1),"$t" + (counterTemporar));	
 			}
+			counterTemporar=0;
+			printMipsCommand("move", "$s0" , "$t" + (counterTemporar + 1));
+			printMipsCommand("sw","$s0", variabile.get(ctx.folosireVariabila().VARIABILA().toString()).getOffset());
 		}
 
 	}
